@@ -86,7 +86,7 @@
               <div class="b-dots" id="b-dots" role="group" aria-label="اختر تطبيق"><button class="b-dot" type="button" data-k="0" aria-label="قوة" data-label-ar="قوة" data-label-en="Qowa" aria-current="true"><span><i style=""></i></span></button><button class="b-dot" type="button" data-k="1" aria-label="يومي" data-label-ar="يومي" data-label-en="Yawmi" aria-current="false"><span><i style=""></i></span></button><button class="b-dot" type="button" data-k="2" aria-label="متابعة الدوام" data-label-ar="متابعة الدوام" data-label-en="Duty Tracker" aria-current="false"><span><i style=""></i></span></button><button class="b-dot" type="button" data-k="3" aria-label="حاسبة الزيت والغاز" data-label-ar="حاسبة الزيت والغاز" data-label-en="Oil &amp; Gas Calculator" aria-current="false"><span><i style=""></i></span></button><button class="b-dot" type="button" data-k="4" aria-label="مصاريفي" data-label-ar="مصاريفي" data-label-en="Masarifi" aria-current="false"><span><i style=""></i></span></button><button class="b-dot" type="button" data-k="5" aria-label="شهاداتي" data-label-ar="شهاداتي" data-label-en="My Certs" aria-current="false"><span><i style=""></i></span></button><button class="b-dot" type="button" data-k="6" aria-label="صحتي" data-label-ar="صحتي" data-label-en="MyHealth" aria-current="false"><span><i style=""></i></span></button><button class="b-dot" type="button" data-k="7" aria-label="قيد" data-label-ar="قيد" data-label-en="Qayd" aria-current="false"><span><i style=""></i></span></button></div>
             </div>
           </div>
-          <div class="b-stage"><img id="b-img" class="b-poster" src="posters/qowa.jpg" alt="بوستر تطبيق قوة" width="1080" height="1350" fetchpriority="high"></div>
+          <div class="b-stage"><img id="b-img" class="b-poster" src="icons/qowa.svg" alt="أيقونة تطبيق قوة" width="512" height="512" fetchpriority="high"></div>
         </div>
       </div>
     </div>
@@ -456,16 +456,17 @@
     return res;
   }
 
-  /* ---------- hero poster: the app's own high-resolution poster, swapped softly with the carousel */
+  /* ---------- hero: the app's own icon at full size, swapped softly with the carousel */
   const wall = (() => {
     const img = $('#b-img'); let token = 0;
-    const srcOf = (a) => (lang === 'en' && a.posterEn) || a.poster || '';
+    const HQ = ['calc', 'certs', 'duty', 'masarifi', 'qayd', 'sehati'];
+    const srcOf = (a) => (HQ.includes(a.id) ? `icons/hq-${a.id}.png` : a.icon);
     function show(a) {
       const src = srcOf(a);
       if (!src || img.getAttribute('src') === src) return;
       const t = ++token, n = new Image();
       img.classList.add('is-swap');
-      const done = () => { if (t !== token) return; img.src = src; img.alt = tr('بوستر تطبيق ' + a.ar, a.en + ' app poster'); img.classList.remove('is-swap'); };
+      const done = () => { if (t !== token) return; img.src = src; img.alt = tr('أيقونة تطبيق ' + a.ar, a.en + ' app icon'); img.classList.remove('is-swap'); };
       n.onload = n.onerror = () => setTimeout(done, reduce.matches ? 0 : 160);
       n.src = src;
     }
