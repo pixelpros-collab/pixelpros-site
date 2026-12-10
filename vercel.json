@@ -28,7 +28,7 @@
  ],
  "headers": [
   {
-   "source": "/(.*)\\.(png|jpg|webp)",
+   "source": "/(.*)\\.(png|jpg|webp|woff2)",
    "headers": [
     {
      "key": "Cache-Control",
