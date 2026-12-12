@@ -28,7 +28,7 @@
   const track = tour.querySelector('.tour-track');
   const stick = tour.querySelector('.tour-stick');
   const steps = [...tour.querySelectorAll('.tour-step')];
-  const shots = [...tour.querySelectorAll('.tour-shot')];
+  const shots = [...tour.querySelectorAll('.tour-card')];
   const cap = document.getElementById('tour-cap');
   const n = steps.length;
   let cur = -1;
