@@ -227,7 +227,7 @@
   .tour-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); justify-items: center; text-align: center; }
   .tour-copy { display: contents; }
   .tour-kick { order: 1; justify-content: center; } .tour h2 { order: 2; margin-top: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); } .tour-lead { display: none; }
-  .tour-stage { order: 3; }
+  .tour-stage { order: 3; width: 100%; }
   .tour-frame { width: min(100%, 440px); height: clamp(330px, calc(100svh - var(--top-h) - 200px), 440px); }
   .tour-card { gap: 10px; padding: var(--space-lg) var(--space-md); border-radius: 24px; text-align: start; }
   .tc-head img { width: 48px; height: 48px; border-radius: 14px; }
