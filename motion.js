@@ -7,7 +7,7 @@
 
   /* ---------- what rises in as it scrolls into view (home, app pages, privacy) */
   const GROUPS = [
-    '.sec-head > *', '.nums li', '.tform', '.chips', '.apps-grid .card', '.steps .step', '.foot-grid > *', '.foot-bottom',
+    '.sec-head > *', '.sec-title > *', '.hero-stats li', '.about-copy', '.join-band', '.foot-row > *', '.nums li', '.tform', '.chips', '.apps-grid .card', '.steps .step', '.foot-grid > *', '.foot-bottom',
     'main > section > .container > h2', '.grid2 > *', '.stats li', 'details', '.others .oa',
     '.wrap > .card'
   ];
