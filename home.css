@@ -167,6 +167,7 @@
   :root { --top-h: 76px; }
   .b3-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--space-lg); padding: var(--space-xl) var(--space-lg) var(--space-md); }
   .b3-art { max-width: 340px; }
+  .b3-cloud { display: none; }
   .b3-city { height: 30%; bottom: 14%; }
   .b3-water { height: 14%; }
   .b3-sky::after, [dir="ltr"] .b3-sky::after { background: linear-gradient(180deg, oklch(26% 0.14 280 / 0.6), transparent 55%); }
