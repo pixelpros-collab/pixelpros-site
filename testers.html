@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جرّب تطبيقات Pixel Pros</title>
+<meta name="description" content="انضم كمجرّب لتطبيقات Pixel Pros الثمانية على الاختبار المغلق في Google Play من صفحة وحدة.">
+<link rel="canonical" href="https://pixelpros-sa.vercel.app/testers">
+<link rel="icon" href="/icon-512.png">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3fb,#120e1c);
+--card:light-dark(#ffffff,#1d1729);
+--ink:light-dark(#1b1430,#efeaf8);
+--muted:light-dark(#5d5373,#b6abcb);
+--rule:light-dark(#e3dcef,#2f2642);
+--accent:#5b2fd6;
+--accent-2:light-dark(#4a22b8,#8e6bff);
+--soft:light-dark(#ece5ff,#2a2045);
+--ok:light-dark(#1d7a4a,#6fd8a0);
+--ok-soft:light-dark(#e3f6ec,#173326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(160deg,#3d1a9e 0%,#5b2fd6 55%,#7a4cf0 100%);color:#fff;padding:28px 0 92px}
+.brand{text-decoration:none;color:#fff;display:inline-flex;align-items:center;gap:10px;font:600 17px/1 "Readex Pro",sans-serif;opacity:.95}
+.brand img{width:36px;height:36px;border-radius:10px;background:#fff}
+header h1{font-size:clamp(30px,6vw,46px);margin:34px 0 12px;max-width:16ch}
+header p{margin:0;font-size:17px;max-width:46ch;color:#ece6ff}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}
+.steps li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}
+.steps b{display:block;font:700 22px/1 "Readex Pro",sans-serif;margin-bottom:6px;color:#fff}
+@media(max-width:620px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;gap:12px;align-items:center}.steps b{margin:0;font-size:20px}}
+main{margin-top:-64px;padding-bottom:40px}
+.bar{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;box-shadow:0 18px 40px -24px rgba(40,10,110,.45)}
+.bar strong{font:600 18px/1.3 "Readex Pro",sans-serif}
+.meter{flex:1 1 200px;height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent-2);border-radius:99px;transition:width .4s ease}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:16px}
+.app{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start}
+.app img{width:64px;height:64px;border-radius:16px;grid-row:span 2}
+.app h3{font-size:19px;margin-top:4px}
+.app p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.act{grid-column:1/-1;display:flex;gap:10px;margin-top:12px;align-items:center}
+.join{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font:600 16px/1 "Readex Pro",sans-serif;padding:0 14px}
+.join:hover{background:#4a22b8}
+.join:focus-visible,.mark:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.mark{min-height:48px;min-width:48px;border-radius:12px;border:1px solid var(--rule);background:transparent;color:var(--muted);font:500 14px/1.2 "IBM Plex Sans Arabic",sans-serif;padding:0 12px;cursor:pointer}
+.app.done{border-color:var(--ok)}
+.app.done .join{background:var(--ok-soft);color:var(--ok)}
+.app.done .mark{background:var(--ok);border-color:var(--ok);color:#fff}
+.note{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.note div{background:var(--soft);border-radius:18px;padding:18px}
+.note h2{font-size:18px;margin-bottom:6px}
+.note p{margin:0;font-size:15.5px}
+.mail{direction:ltr;unicode-bidi:isolate;font-weight:700;overflow-wrap:anywhere}
+footer{padding:26px 0 36px;color:var(--muted);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="/"><img src="/icon-512.png" alt="">Pixel Pros</a>
+  <h1>جرّب تطبيقاتنا قبل ما تنزل للكل</h1>
+  <p>ثمانية تطبيقات عربية على الاختبار المغلق في Google Play. انضمامك كمجرّب يساعدنا ننشرها رسميًا، ويخليك أول من يجربها.</p>
+  <ol class="steps">
+   <li><b>١</b>افتح الصفحة من جوال أندرويد، بنفس حساب Google اللي في المتجر.</li>
+   <li><b>٢</b>اضغط «انضم كمجرّب» لكل تطبيق، وبعدها «Become a tester».</li>
+   <li><b>٣</b>نزّل التطبيق وخلّه مثبّت ١٤ يوم على الأقل.</li>
+  </ol>
+ </div>
+</header>
+<main class="wrap">
+ <div class="bar" aria-live="polite">
+  <strong id="count">انضممت لـ ٠ من ٨</strong>
+  <div class="meter" aria-hidden="true"><i id="fill"></i></div>
+ </div>
+ <section class="grid" id="apps" aria-label="التطبيقات"></section>
+ <section class="note">
+  <div>
+   <h2>ليش ١٤ يوم؟</h2>
+   <p>Google تشترط إن المجرّبين يظلون مشتركين في التطبيق ١٤ يوم متواصلة قبل ما نقدر ننشره. لا تحذف التطبيق ولا تلغي اشتراكك خلال هالفترة.</p>
+  </div>
+  <div>
+   <h2>ما ظهر لك زر «Become a tester»؟</h2>
+   <p>يعني إيميلك ما انضاف لقائمة المجرّبين بعد. أرسل لنا إيميل حساب Google حقك على <span class="mail">pixelpros.tech1@gmail.com</span> ونضيفك، أو <a href="/#testers">سجّل من نموذج المجرّبين</a>، وبعدها افتح الروابط من جديد.</p>
+  </div>
+ </section>
+</main>
+<footer>شكرًا على دعمك. فريق Pixel Pros</footer>
+<script>
+{
+const apps=[
+ ['yawmi','يومي','مهامك وملاحظاتك اليومية بتذكير، ودفاتر تكتب فيها بخط يدك.','com.pixelpros.yawmi'],
+ ['masarifi','مصاريفي','ميزانيتك من رسائل البنك تلقائيًا، مع الجمعيات والسلف والأهداف.','com.pixelpros.masarifi'],
+ ['qayd','قيد','يجمع اشتراكاتك الشهرية ويحلل مصروفك من رسائل البنك.','com.pixelpros.qayd'],
+ ['quwwa','قوّة','جدول تمارين حديد وكارديو ومنزلي، مع حساب سعرات الوجبات.','com.komail.qowa'],
+ ['mudabbir','مدبّر','الضمانات وصيانة السيارة والبيت والتزامات العائلة في مكان واحد.','com.pixelpros.mudabbir'],
+ ['certs','شهاداتي','صوّر كرت الدورة، ويذكّرك قبل ما تنتهي كل شهادة.','com.komail.shahadati'],
+ ['duty','متابعة الدوام','جدول المناوبات وعدّاد النزول لأي نظام دوام، مع الإجازات.','com.komail.dutytracker'],
+ ['calc','حاسبة الزيت والغاز','أكثر من ٥٠ حاسبة لاختبار الآبار والإنتاج: GOR والتدفق والضغط.','com.komail.oilgascalc']
+];
+const KEY='pp-testers-joined';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const box=document.getElementById('apps');
+box.innerHTML=apps.map(([id,name,desc,pkg])=>`
+ <article class="app" id="app-${id}">
+  <img src="/icons/${id==="yawmi"?"yawmi-2":id}.png" alt="أيقونة ${name}" width="64" height="64" loading="lazy">
+  <h3>${name}</h3>
+  <p>${desc}</p>
+  <div class="act">
+   <a class="join" href="https://play.google.com/apps/testing/${pkg}" target="_blank" rel="noopener" data-id="${id}">انضم كمجرّب</a>
+   <button class="mark" type="button" data-id="${id}" aria-pressed="false">تم</button>
+  </div>
+ </article>`).join('');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const render=()=>{
+ let n=0;
+ for(const [id] of apps){
+  const on=!!done[id];if(on)n++;
+  const card=document.getElementById('app-'+id);
+  card.classList.toggle('done',on);
+  card.querySelector('.join').textContent=on?'انضممت ✓ افتحه مرة ثانية':'انضم كمجرّب';
+  const b=card.querySelector('.mark');b.setAttribute('aria-pressed',on);b.textContent=on?'تم ✓':'تم';
+ }
+ document.getElementById('count').textContent=`انضممت لـ ${ar(n)} من ${ar(apps.length)}`;
+ document.getElementById('fill').style.width=(n/apps.length*100)+'%';
+};
+box.addEventListener('click',e=>{
+ const j=e.target.closest('.join');
+ if(j){done[j.dataset.id]=true;save();setTimeout(render,300);return}
+ const m=e.target.closest('.mark');
+ if(m){done[m.dataset.id]=!done[m.dataset.id];save();render()}
+});
+render();
+}
+</script>
+</body>
+</html>
