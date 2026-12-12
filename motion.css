@@ -1,0 +1,81 @@
+/* Pixel Pros motion layer (Dec 2026). One calm vocabulary for every page:
+ * short fades with a small lift, one easing curve (--ease-out), nothing that loops or flashes.
+ * Everything here sits behind prefers-reduced-motion: no-preference, so people who ask for less motion get none.
+ * Loaded after site.css / app.css / legal.css. Pairs with motion.js. */
+
+:root { --m-dur: 640ms; --m-lift: 18px; --m-step: 70ms; }
+
+/* ---------- page to page: the old page fades up and out, the new one settles in */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html { scroll-behavior: smooth; }
+}
+::view-transition-old(root) { animation: 260ms var(--ease-in-out) both vt-out; }
+::view-transition-new(root) { animation: 420ms var(--ease-out) 60ms both vt-in; }
+::view-transition-group(*) { animation-duration: 460ms; animation-timing-function: var(--ease-out); }
+::view-transition-group(topbar), ::view-transition-group(brand) { animation-duration: 380ms; }
+::view-transition-old(topbar), ::view-transition-new(topbar), ::view-transition-old(brand), ::view-transition-new(brand) { animation-duration: 200ms; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+/* same-page changes (theme, filters) only cross-fade, they never slide */
+html.vt-soft::view-transition-old(root) { animation: 300ms var(--ease-out) both vt-fade-out; }
+html.vt-soft::view-transition-new(root) { animation: 300ms var(--ease-out) both vt-fade-in; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+.top-in { view-transition-name: topbar; }
+.top .logo { view-transition-name: brand; }
+
+/* ---------- reveal on scroll: hidden only when motion.js is running, so the page never depends on it */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-motion [data-reveal] { opacity: 0; transform: translateY(var(--m-lift)); }
+  html.js-motion [data-reveal].is-in {
+    opacity: 1; transform: none;
+    transition: opacity var(--m-dur) var(--ease-out), transform var(--m-dur) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--m-step));
+  }
+  /* once in, cards keep their own hover lift */
+  html.js-motion .card[data-reveal].is-done { transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); transition-delay: 0s; }
+  html.js-motion .apps-grid .card { animation: none; }
+}
+
+/* ---------- hero carousel: the old slide fades down, the new one rises in, line by line */
+@media (prefers-reduced-motion: no-preference) {
+  .b-anim.is-out > * { animation: b-out 220ms var(--ease-in-out) both; }
+  .b-anim.is-out > *:nth-child(2) { animation-delay: 25ms; }
+  .b-anim.is-out > *:nth-child(3) { animation-delay: 50ms; }
+  .b-anim.go > * { animation: b-in 620ms var(--ease-out) both; }
+  .b-anim.go > *:nth-child(2) { animation-delay: 70ms; }
+  .b-anim.go > *:nth-child(3) { animation-delay: 140ms; }
+  .b-poster { transition: opacity 360ms var(--ease-out), transform 620ms var(--ease-out), filter 360ms var(--ease-out); }
+  .b-poster.is-swap { opacity: 0; transform: scale(0.94) translateY(6px); filter: blur(3px); }
+  .b-stage::before { transition: transform 900ms var(--ease-out); }
+  .b-stage:has(.b-poster.is-swap)::before { transform: scale(0.96); }
+}
+@keyframes b-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes b-out { to { opacity: 0; transform: translateY(-8px); } }
+
+/* ---------- top bar: a touch more solid once the page scrolls under it */
+.top-in { transition: background-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.top.is-stuck .top-in { background: color-mix(in oklab, var(--color-surface) 97%, transparent); box-shadow: var(--lift, var(--shadow-card)), inset 0 0 0 1px var(--color-rule); }
+
+/* ---------- press feedback: buttons give a little when pressed */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.btn, .c-btn, .t-submit, .pb, .chip, .tbtn, .b-play, .appstrip .it, .to-top, .soc, .oa):active { transform: scale(0.97); transition-duration: var(--dur-micro); }
+  .c-btn .ar, .t-submit .ar { transition: transform var(--dur-short) var(--ease-out); }
+  :is(.c-btn, .t-submit):hover .ar { transform: translateX(-3px); }
+  [dir="ltr"] :is(.c-btn, .t-submit):hover .ar { transform: translateX(3px); }
+}
+
+/* ---------- dialogs: they already open with a soft pop; now they close the same way instead of vanishing */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet, .policy { transition: opacity 240ms var(--ease-out), translate 240ms var(--ease-out), overlay 240ms allow-discrete, display 240ms allow-discrete; }
+  .sheet:not([open]), .policy:not([open]) { opacity: 0; translate: 0 14px; }
+  .sheet::backdrop, .policy::backdrop { transition: opacity 240ms var(--ease-out), overlay 240ms allow-discrete, display 240ms allow-discrete; }
+  .sheet:not([open])::backdrop, .policy:not([open])::backdrop { opacity: 0; }
+  .sh-body.is-swap > * { animation: b-in 420ms var(--ease-out) both; }
+}
+
+/* ---------- FAQ on app pages: the answer eases open */
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > :not(summary) { animation: b-in 360ms var(--ease-out) both; }
+}

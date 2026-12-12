@@ -101,11 +101,7 @@ footer a:hover { color: oklch(78% 0.14 290); }
 footer :focus-visible { outline-color: oklch(75% 0.15 290); }
 footer .links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    main > section > .container > :is(h2, .grid2 > *, .stats li, details, .others > *) , .grid2 > div, .stats li, details, .oa { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-  }
-}
+/* scroll reveals now live in motion.css + motion.js (IntersectionObserver), so every browser gets them */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy > *, .poster-cell { animation: settle 700ms var(--ease-out) both; }
