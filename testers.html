@@ -112,7 +112,7 @@ const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const box=document.getElementById('apps');
 box.innerHTML=apps.map(([id,name,desc,pkg])=>`
  <article class="app" id="app-${id}">
-  <img src="/icons/${id==="yawmi"?"yawmi-2":id}.png" alt="أيقونة ${name}" width="64" height="64" loading="lazy">
+  <img src="/icons/${id==="yawmi"?"yawmi-3":id}.png" alt="أيقونة ${name}" width="64" height="64" loading="lazy">
   <h3>${name}</h3>
   <p>${desc}</p>
   <div class="act">
