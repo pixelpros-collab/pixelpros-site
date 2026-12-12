@@ -39,7 +39,9 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/motion.css">
-<script>document.documentElement.classList.add('js-motion');setTimeout(function(){if(!window.__ppMotion)document.documentElement.classList.remove('js-motion')},3000)</script>
+<script></script>
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/motion.js" defer></script>
 </head>
 <body>
@@ -136,7 +138,7 @@
             </div>
             <div class="field" role="group" aria-labelledby="t-apps-l">
               <span id="t-apps-l"><span data-l="ar">أي التطبيقات تبي تجرب؟ (اختر واحد أو أكثر)</span><span data-l="en" lang="en">Which app do you want to try? (pick as many as you like)</span></span>
-              <div class="tapps" id="t-apps"><label><input type="checkbox" name="apps" value="qowa"><img src="icons/qowa.svg" alt="" width="50" height="50"><span class="nm"><span data-l="ar">قوة</span><span data-l="en" lang="en">Qowa</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label><input type="checkbox" name="apps" value="yawmi"><img src="icons/yawmi-2.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">يومي</span><span data-l="en" lang="en">Yawmi</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label><input type="checkbox" name="apps" value="mudabbir"><img src="icons/mudabbir.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">مدبّر</span><span data-l="en" lang="en">Mudabbir</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label><input type="checkbox" name="apps" value="duty"><img src="icons/duty.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">متابعة الدوام</span><span data-l="en" lang="en">Duty Tracker</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label><input type="checkbox" name="apps" value="calc"><img src="icons/calc.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">حاسبة الزيت والغاز</span><span data-l="en" lang="en">Oil &amp; Gas Calculator</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label><input type="checkbox" name="apps" value="masarifi"><img src="icons/masarifi.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">مصاريفي</span><span data-l="en" lang="en">Masarifi</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label><input type="checkbox" name="apps" value="certs"><img src="icons/certs.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">شهاداتي</span><span data-l="en" lang="en">My Certs</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label><input type="checkbox" name="apps" value="qayd"><img src="icons/qayd.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">قيد</span><span data-l="en" lang="en">Qayd</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label></div>
+              <div class="tapps" id="t-apps"><label style="--app:#4BE12A"><input type="checkbox" name="apps" value="qowa"><img src="icons/qowa.svg" alt="" width="50" height="50"><span class="nm"><span data-l="ar">قوة</span><span data-l="en" lang="en">Qowa</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label style="--app:#5CC8F5"><input type="checkbox" name="apps" value="yawmi"><img src="icons/yawmi-2.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">يومي</span><span data-l="en" lang="en">Yawmi</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label style="--app:#2DD4BF"><input type="checkbox" name="apps" value="mudabbir"><img src="icons/mudabbir.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">مدبّر</span><span data-l="en" lang="en">Mudabbir</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label style="--app:#FF9D45"><input type="checkbox" name="apps" value="duty"><img src="icons/duty.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">متابعة الدوام</span><span data-l="en" lang="en">Duty Tracker</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label style="--app:#F5BC48"><input type="checkbox" name="apps" value="calc"><img src="icons/calc.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">حاسبة الزيت والغاز</span><span data-l="en" lang="en">Oil &amp; Gas Calculator</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label style="--app:#E8C872"><input type="checkbox" name="apps" value="masarifi"><img src="icons/masarifi.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">مصاريفي</span><span data-l="en" lang="en">Masarifi</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label style="--app:#F7AC45"><input type="checkbox" name="apps" value="certs"><img src="icons/certs.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">شهاداتي</span><span data-l="en" lang="en">My Certs</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label><label style="--app:#B3A6FF"><input type="checkbox" name="apps" value="qayd"><img src="icons/qayd.png" alt="" width="50" height="50"><span class="nm"><span data-l="ar">قيد</span><span data-l="en" lang="en">Qayd</span></span><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></label></div>
             </div>
             <input class="hp" id="t-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-note" id="form-note" hidden></div>
@@ -342,7 +344,7 @@
 <script>
 (() => {
   const APPS = [
-    {id:"qowa",icon:"icons/qowa.svg",poster:"posters/qowa.jpg",ratio:"4/5",isNew:true,ar:"قوة",en:"Qowa",enCap:"QOWA",cat:"life",
+    {id:"qowa",neon:"#4BE12A",icon:"icons/qowa.svg",poster:"posters/qowa.jpg",ratio:"4/5",isNew:true,ar:"قوة",en:"Qowa",enCap:"QOWA",cat:"life",
      descAr:"تطبيق جيم وتمارين يشتغل بدون إنترنت",descEn:"An offline gym and workout log",
      lineAr:"سجّل مجموعاتك وأوزانك حتى بدون إنترنت، وشوف أرقامك القياسية ومنحنى قوتك يرتفع تمرين بعد تمرين.",lineEn:"Log your sets and weights offline, and follow your PRs and strength curve workout after workout.",
      headAr:["كل تمرين يُحسب","وقوتك تبان بالأرقام"],headEn:["Every set counts","and your strength shows in the numbers"],
@@ -350,7 +352,7 @@
      longAr:"سجل تمارين يشتغل بدون إنترنت. تختار العضلات من خريطة الجسم، وتسجل المجموعات والأوزان، ومؤقت الراحة يبدأ بعد كل مجموعة، وتشوف منحنى قوتك وأرقامك القياسية. بدون حساب ولا إعلانات ولا تتبّع.",longEn:"A gym log that works offline. Pick muscles on a body map, log your sets and weights, let the rest timer start after each set, and watch your strength curve and PRs. No account, no ads, no tracking.",
      feat:[["اختر العضلات من خريطة الجسم","Pick muscles on a body map"],["مؤقت راحة يبدأ بعد كل مجموعة","A rest timer that starts after each set"],["منحنى القوة وأرقامك القياسية (1RM)","Strength curve and your PRs (1RM)"],["بالكيلو أو الرطل، وتصدير بياناتك CSV","Kilos or pounds, and CSV export"]],
      stats:[["أوفلاين","Offline","بدون إنترنت","no internet needed"],["1RM","1RM","أرقام قياسية تقديرية","estimated PRs"],["CSV","CSV","تصدير بياناتك","export your data"]]},
-    {id:"yawmi",poster:"posters/yawmi-2.jpg",ratio:"4/5",ar:"يومي",en:"Yawmi",enCap:"YAWMI",cat:"life",
+    {id:"yawmi",neon:"#5CC8F5",poster:"posters/yawmi-2.jpg",ratio:"4/5",ar:"يومي",en:"Yawmi",enCap:"YAWMI",cat:"life",
      descAr:"تطبيق مهام وملاحظات ودفاتر بخط اليد",descEn:"Tasks, linked notes and handwritten notebooks",
      lineAr:"مهام بتذكير، وملاحظات مترابطة، ودفاتر تكتب فيها بخط يدك. كل هذا في تطبيق واحد.",lineEn:"Tasks with reminders, linked notes and notebooks you write in by hand, in one app.",
      headAr:["يومك كله","في مكان واحد"],headEn:["Your whole day","in one place"],
@@ -358,7 +360,7 @@
      longAr:"رتّب مهامك بتذكير، اربط ملاحظاتك ببعض وشوفها كخريطة أفكار، واكتب بخط يدك في دفاتر مثل الورق تمامًا.",longEn:"Plan your tasks with reminders, link your notes and see them as an idea map, and write by hand in notebooks that feel like paper.",
      feat:[["مهام بتذكير: اكتب «بكرة 5م» وخلاص","Tasks with reminders: type “tomorrow 5pm” and you are done"],["ملاحظات مترابطة وخريطة أفكار","Linked notes and an idea map"],["دفاتر بخط يدك: قلم وهايلايتر وممحاة","Handwritten notebooks: pen, highlighter and eraser"],["ودجت مهام اليوم على الشاشة الرئيسية","A Today's tasks widget on your home screen"]],
      stats:[["بكرة 5م","Tomorrow 5pm","وينضبط التذكير","and the reminder is set"],["روابط","Links","بين ملاحظاتك","between your notes"],["بخط يدك","By hand","دفاتر مثل الورق","notebooks like paper"]]},
-    {id:"mudabbir",poster:"posters/mudabbir.jpg",ratio:"4/5",ar:"مدبّر",en:"Mudabbir",enCap:"MUDABBIR",cat:"life",
+    {id:"mudabbir",neon:"#2DD4BF",poster:"posters/mudabbir.jpg",ratio:"4/5",ar:"مدبّر",en:"Mudabbir",enCap:"MUDABBIR",cat:"life",
      descAr:"تطبيق ضمانات وصيانة السيارة والفواتير",descEn:"Warranties, car upkeep and bills",
      lineAr:"ضماناتك وصيانة سيارتك وبيتك وفواتيرك في مكان واحد، وتنبيه يوصلك قبل كل موعد.",lineEn:"Warranties, car and home upkeep, and bills in one place, with a reminder before every due date.",
      headAr:["بيتك وأغراضك","تحت السيطرة"],headEn:["Your home and things,","under control"],
@@ -366,7 +368,7 @@
      longAr:"ضماناتك، صيانة سيارتك وبيتك، فواتيرك ومهامك في مكان واحد. يذكّرك قبل كل موعد، ومعه مساعد ذكي يرتّب لك يومك.",longEn:"Your warranties, car and home maintenance, bills and tasks in one place. It reminds you before every due date, with a smart assistant that plans your day.",
      feat:[["صوّر الفاتورة أو الضمان وبس","Snap the receipt or warranty, that is it"],["صيانة بالكيلو أو بالشهر، والأقرب يطلع أول","Upkeep by km or by month, nearest first"],["مهام وصلاحيات للعائلة كلها","Tasks and roles for the whole family"],["مساعد ذكي يرتّب لك يومك","A smart assistant that plans your day"]],
      stats:[["صوّر","Snap","الفاتورة وبس","just the receipt"],["بالكيلو","By km","أو بالشهر للصيانة","or by month for upkeep"],["العائلة","Family","مهام وصلاحيات","tasks and roles"]]},
-    {id:"duty",poster:"posters/duty.jpg",ratio:"3/4",ar:"متابعة الدوام",en:"Duty Tracker",enCap:"DUTY TRACKER",cat:"field",
+    {id:"duty",neon:"#FF9D45",poster:"posters/duty.jpg",ratio:"3/4",ar:"متابعة الدوام",en:"Duty Tracker",enCap:"DUTY TRACKER",cat:"field",
      descAr:"حاسبة الدوام وأيام النزول للمناوبات",descEn:"A rotation and days-off calculator",
      lineAr:"عداد يحسب لك الأيام الباقية على النزول، مهما كان نظام مناوبتك.",lineEn:"A countdown to your days off, for any rotation pattern.",
      headAr:["كم باقي","على النزول؟"],headEn:["How many days","until you are off?"],
@@ -374,7 +376,7 @@
      longAr:"عداد تنازلي يقول لك كم باقي على النزول أو على رجعتك للسايت، مع تقويم ملوّن للفترة، وتقسيم الأيام، وتنبيهات، وأوامر صوتية.",longEn:"A countdown to your days off or your return to site, with a colour-coded calendar, a split of the days, alerts and voice commands.",
      feat:[["عداد تنازلي للنزول والرجعة للسايت","Countdown to your days off and back to site"],["تقويم ملوّن للفترة وتقسيم الأيام","Colour-coded calendar and day split"],["تنبيهات وأوامر صوتية","Alerts and voice commands"],["يناسب أي نظام مناوبة مثل 21 / 42","Fits any rotation, such as 21 / 42"]],
      stats:[["21 / 42","21 / 42","أي نظام مناوبة","any rotation"],["عداد","Counter","على الشاشة الرئيسية","on your home screen"],["صوت","Voice","أوامر صوتية","voice commands"]]},
-    {id:"calc",poster:"posters/calc.jpg",ratio:"9/16",ar:"حاسبة الزيت والغاز",en:"Oil & Gas Calculator",enCap:"OIL & GAS CALCULATOR",cat:"field",
+    {id:"calc",neon:"#F5BC48",poster:"posters/calc.jpg",ratio:"9/16",ar:"حاسبة الزيت والغاز",en:"Oil & Gas Calculator",enCap:"OIL & GAS CALCULATOR",cat:"field",
      descAr:"حاسبة النفط والغاز لاختبار الآبار",descEn:"Oil & gas well-testing calculator",
      lineAr:"أكثر من 50 حاسبة لاختبار الآبار في جيبك، والمعادلة قدامك مع كل نتيجة.",lineEn:"Over 50 well-testing calculators in your pocket, with the formula always in view.",
      headAr:["حسابات الحقل","بنتيجة فورية"],headEn:["Field calculations","with instant results"],
@@ -382,7 +384,7 @@
      longAr:"كل حسابات اختبار الآبار في مكان واحد، بنتيجة فورية: نسب الإنتاج، الأورفس بليت، الشوك والتدفق، هندسة الغاز، تحويلات الغازات، وقراءة التانك. والمعادلة دائمًا قدامك.",longEn:"Every well-testing calculation in one place, with instant results: production ratios, orifice plate, choke and flow, gas engineering, gas conversions and tank gauging. The formula is always in front of you.",
      feat:[["أكثر من 50 حاسبة في 21 قسم","Over 50 calculators across 21 sections"],["نسب الإنتاج والأورفس بليت","Production ratios and orifice plate"],["الشوك والتدفق وهندسة الغاز","Choke, flow and gas engineering"],["تحويلات الغازات وقراءة التانك، بالعربي والإنجليزي","Gas conversions and tank gauging, in Arabic and English"]],
      stats:[["+50","50+","حاسبة","calculators"],["21","21","قسم","sections"],["AR · EN","AR · EN","عربي وإنجليزي","Arabic & English"]]},
-    {id:"masarifi",poster:"posters/masarifi.jpg",ratio:"9/16",ar:"مصاريفي",en:"Masarifi",enCap:"MASARIFI",cat:"money",
+    {id:"masarifi",neon:"#E8C872",poster:"posters/masarifi.jpg",ratio:"9/16",ar:"مصاريفي",en:"Masarifi",enCap:"MASARIFI",cat:"money",
      descAr:"تطبيق مصاريف يقرأ رسائل البنك",descEn:"An expense tracker that reads bank SMS",
      lineAr:"يقرأ رسائل 6 بنوك ومحافظ ويرتّب صرفك بنفسه، وأرقامك تبقى في جوالك.",lineEn:"Reads SMS from 6 banks and wallets, and your figures never leave your phone.",
      headAr:["اعرف وين يروح","كل ريال"],headEn:["Know where every","riyal goes"],
@@ -390,7 +392,7 @@
      longAr:"شهرك المالي يبدأ يوم ينزل الراتب. يقرأ رسائل البنك، ويعرض لك كم صرفت وكم باقي ووين يروح صرفك، مع حصّالة لأهدافك والجمعية والقرض في مكان واحد.",longEn:"Your money month starts on payday. It reads your bank SMS and shows what you spent, what is left and where it goes, with a savings jar for goals, your jam’iya and loans in one place.",
      feat:[["يقرأ رسائل 6 بنوك ومحافظ","Reads SMS from 6 banks and wallets"],["شهرك المالي يبدأ يوم ينزل الراتب","Your money month starts on payday"],["حصّالة لأهدافك، والجمعية والقرض في مكان واحد","A savings jar for goals, plus jam’iya and loans"],["أرقامك مشفّرة وما تطلع من جهازك","Figures encrypted and kept on your phone"]],
      stats:[["6","6","بنوك ومحافظ","banks & wallets"],["AR / EN","AR / EN","لغتان","two languages"],["0","0","بيانات تطلع من جهازك","data leaves your phone"]]},
-    {id:"certs",poster:"posters/certs.jpg",ratio:"4/5",posterEn:"posters/en/certs.jpg",ar:"شهاداتي",en:"My Certs",enCap:"MY CERTS",cat:"field",
+    {id:"certs",neon:"#F7AC45",poster:"posters/certs.jpg",ratio:"4/5",posterEn:"posters/en/certs.jpg",ar:"شهاداتي",en:"My Certs",enCap:"MY CERTS",cat:"field",
      descAr:"تطبيق الشهادات والدورات وتذكير انتهائها",descEn:"Certificates and course-expiry reminders",
      lineAr:"صوّر كرت الدورة، ويرتّب شهاداتك من الأقرب انتهاءً، وينبّهك قبلها بـ 60 يوم.",lineEn:"Snap a course card and it sorts your certificates by nearest expiry.",
      headAr:["شهاداتك كلها","ولا وحدة تفوتك"],headEn:["All your certificates","none slip by"],
@@ -398,7 +400,7 @@
      longAr:"صوّر كرت الدورة أو الرخصة، ويقرأ التطبيق البيانات بنفسه. يرتّب شهاداتك حسب الأقرب انتهاءً، ويقسّمها إلى سارية وقريبة ومنتهية.",longEn:"Snap the course card or licence and the app reads the details itself. It sorts your certificates by nearest expiry into valid, expiring soon and expired.",
      feat:[["صوّر الكرت ويقرأ البيانات بنفسه (OCR)","Snap the card and it reads the details (OCR)"],["ترتيب حسب الأقرب انتهاءً","Sorted by nearest expiry"],["ثلاث حالات واضحة: سارية وقريبة ومنتهية","Three clear states: valid, soon, expired"],["تنبيه قبل الانتهاء بـ 60 يوم","An alert 60 days before expiry"]],
      stats:[["تصوير","Snap","بدل الكتابة (OCR)","instead of typing (OCR)"],["60 يوم","60 days","تنبيه مسبق","early alert"],["3","3","حالات واضحة","clear states"]]},
-    {id:"sehati",dev:true,poster:"posters/sehati.jpg",ratio:"4/5",ar:"صحتي",en:"MyHealth",enCap:"MYHEALTH",cat:"life",
+    {id:"sehati",neon:"#43D6B6",dev:true,poster:"posters/sehati.jpg",ratio:"4/5",ar:"صحتي",en:"MyHealth",enCap:"MYHEALTH",cat:"life",
      descAr:"تطبيق تذكير الدواء ومواعيد المستشفى",descEn:"Medicine and hospital-visit reminders",
      lineAr:"يذكّرك بكل جرعة في وقتها، ويرتّب مواعيد المستشفى وزيارات المرضى.",lineEn:"Reminds you of every dose on time, and keeps hospital visits in order.",
      headAr:["ولا جرعة تفوتك","ولا موعد ينساك"],headEn:["Never miss a dose","or an appointment"],
@@ -406,7 +408,7 @@
      longAr:"يذكّرك بأدويتك في وقتها، قبل الأكل أو بعده، ويرتّب مواعيد المستشفى وزيارات المرضى (الطابق، الغرفة، أوقات الزيارة)، وينبّهك قبل ما يخلص الدواء.",longEn:"Reminds you of your medicines on time, before or after food, organises hospital appointments and patient visits (floor, room, visiting hours), and alerts you before a medicine runs out.",
      feat:[["تذكير بكل جرعة في وقتها، قبل الأكل أو بعده","Every dose on time, before or after food"],["مواعيد المستشفى في مكان واحد","Hospital appointments in one place"],["زيارات المرضى: الطابق والغرفة وأوقات الزيارة","Patient visits: floor, room and visiting hours"],["تنبيه قبل ما يخلص الدواء","An alert before a medicine runs out"]],
      stats:[["كل جرعة","Every dose","تذكير في وقتها","reminded on time"],["مواعيد","Visits","وزيارات مرضى","and appointments"],["مخزون","Stock","ينبّهك قبل النفاد","alert before it runs out"]]},
-    {id:"qayd",poster:"posters/qayd.jpg",ratio:"9/16",ar:"قيد",en:"Qayd",enCap:"QAYD",cat:"money",
+    {id:"qayd",neon:"#B3A6FF",poster:"posters/qayd.jpg",ratio:"9/16",ar:"قيد",en:"Qayd",enCap:"QAYD",cat:"money",
      descAr:"تطبيق اشتراكات ومصروف من رسائل البنك",descEn:"Subscriptions and spending from bank SMS",
      lineAr:"يقرأ رسائل البنك بنفسه، ويجمع اشتراكاتك الشهرية في صفحة وحدة تعرف منها كم تدفع.",lineEn:"Reads your bank SMS on its own and gathers your subscriptions on one page.",
      headAr:["اشتراكاتك كلها","في صفحة وحدة"],headEn:["All your subscriptions","on one page"],
@@ -478,8 +480,12 @@
       if (!src || img.getAttribute('src') === src) return;
       const t = ++token, n = new Image();
       img.classList.add('is-swap');
-      const done = () => { if (t !== token) return; img.src = src; img.alt = tr('أيقونة تطبيق ' + a.ar, a.en + ' app icon'); img.classList.remove('is-swap'); };
-      n.onload = n.onerror = () => setTimeout(done, reduce.matches ? 0 : 300);
+      const done = () => {
+        if (t !== token) return;
+        const set = () => { img.src = src; img.alt = tr('أيقونة تطبيق ' + a.ar, a.en + ' app icon'); img.classList.remove('is-swap'); };
+        if (window.PPmotion && !reduce.matches) window.PPmotion.swap(img, set); else set();
+      };
+      n.onload = n.onerror = () => setTimeout(done, reduce.matches ? 0 : 120);
       n.src = src;
     }
     return { show };
@@ -488,7 +494,7 @@
   /* ---------- banner slider */
   const banner = (() => {
     let i = 0, timer = 0, paused = false, hold = false, t0 = 0;
-    const DUR = 6500;
+    const DUR = 3000;
     $('#b-dots').innerHTML = APPS.map((a, k) => `<button class="b-dot" type="button" data-k="${k}" aria-label="${esc(a.ar)}" data-label-ar="${esc(a.ar)}" data-label-en="${esc(a.en)}"><span><i></i></span></button>`).join('');
     const dots = $$('.b-dot');
     let swapT = 0;
@@ -550,15 +556,14 @@
     $('#chips').innerHTML = CATS.map(([k, ar, en]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === 'all'}">${bi(ar, en)}<b>${k === 'all' ? APPS.length : APPS.filter((a) => a.cat === k).length}</b></button>`).join('');
     $('#foot-apps').innerHTML = APPS.map((a) => `<button type="button" data-app="${a.id}"><img src="${a.icon}" alt="" width="36" height="36" loading="lazy"><span>${bi(a.ar, a.en)}</span>${a.isNew ? `<span class="nw">${bi('جديد', 'New')}</span>` : ''}</button>`).join('');
     const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-    $('#t-apps').innerHTML = APPS.filter((a) => !a.dev).map((a) => `<label><input type="checkbox" name="apps" value="${a.id}"><img src="${a.icon}" alt="" width="50" height="50"><span class="nm">${bi(a.ar, a.en)}</span><span class="box">${check}</span></label>`).join('');
+    $('#t-apps').innerHTML = APPS.filter((a) => !a.dev).map((a) => `<label style="--app:${a.neon}"><input type="checkbox" name="apps" value="${a.id}"><img src="${a.icon}" alt="" width="50" height="50"><span class="nm">${bi(a.ar, a.en)}</span><span class="box">${check}</span></label>`).join('');
   }
   $('#chips').addEventListener('click', (e) => {
     const b = e.target.closest('[data-filter]'); if (!b) return;
     const f = b.dataset.filter;
     $$('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
     const apply = () => { let n = 0; $$('.card').forEach((c) => { const s = f === 'all' || c.dataset.cat === f; c.hidden = !s; if (s) n++; }); $('#filter-status').textContent = tr(`${n} تطبيقات`, `${n} apps`); };
-    const named = (on) => $$('.card').forEach((c, k) => { c.style.viewTransitionName = on ? 'card-' + k : ''; });
-    softVT(apply, () => named(true), () => named(false));
+    apply(); if (window.PPmotion) window.PPmotion.cards();
   });
 
   /* ---------- app sheet */

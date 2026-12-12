@@ -25,19 +25,6 @@ html.vt-soft::view-transition-new(root) { animation: 300ms var(--ease-out) both 
 .top-in { view-transition-name: topbar; }
 .top .logo { view-transition-name: brand; }
 
-/* ---------- reveal on scroll: hidden only when motion.js is running, so the page never depends on it */
-@media (prefers-reduced-motion: no-preference) {
-  html.js-motion [data-reveal] { opacity: 0; transform: translateY(var(--m-lift)); }
-  html.js-motion [data-reveal].is-in {
-    opacity: 1; transform: none;
-    transition: opacity var(--m-dur) var(--ease-out), transform var(--m-dur) var(--ease-out);
-    transition-delay: calc(var(--i, 0) * var(--m-step));
-  }
-  /* once in, cards keep their own hover lift */
-  html.js-motion .card[data-reveal].is-done { transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); transition-delay: 0s; }
-  html.js-motion .apps-grid .card { animation: none; }
-}
-
 /* ---------- hero carousel: the old slide fades down, the new one rises in, line by line */
 @media (prefers-reduced-motion: no-preference) {
   .b-anim.is-out > * { animation: b-out 220ms var(--ease-in-out) both; }
