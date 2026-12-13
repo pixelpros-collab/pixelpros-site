@@ -29,7 +29,7 @@
   });
 
   const isHome = !!document.getElementById('banner');
-  const isV3 = !!document.getElementById('tour');
+  const isV3 = !!document.querySelector('.ticker');
   if (isV3) {
     /* home (Dec 2026 layout): bar, headline, buttons and the drifting icons come in once */
     const tl = g.timeline({ defaults: { ease: 'power3.out' } });
@@ -45,9 +45,10 @@
     reveal('#apps .apps-grid .card', { y: 36 }, 0.08);
     reveal('.about-copy > *', {}, 0.1);
     reveal('#about .steps .step', { y: 36 }, 0.12);
-    reveal('.join-band', { y: 40 });
-    reveal('.join-copy > *', {}, 0.08);
-    reveal('.join-card', { y: 30 });
+    reveal('#testers .sec-head > *', {}, 0.08);
+    reveal('#testers .tgrid .field', {}, 0.1);
+    reveal('#testers .tapps label', { y: 24 }, 0.05);
+    reveal('#testers .tfoot > *', {}, 0.08);
     reveal('.foot-row > *', {}, 0.1);
     reveal('.foot-bottom > *', {}, 0.06);
 
