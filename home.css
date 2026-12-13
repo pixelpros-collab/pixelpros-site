@@ -195,3 +195,19 @@
   #apps .c-pq { font-size: 0.8rem; line-height: 1.5; }
   #apps .c-pq + .c-d { display: none; }
 }
+
+/* ---------- a card glows in its app's neon colour when "Discover the app" is pressed (or the card is hovered) */
+@property --glow { syntax: "<number>"; inherits: false; initial-value: 0; }
+#apps .card { --glow: 0; transition: --glow 500ms var(--ease-out), transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+#apps .card { box-shadow: var(--shadow-card), inset 0 0 0 calc(1px + var(--glow) * 1.5px) color-mix(in oklab, var(--app, var(--color-accent)) calc(var(--glow) * 100%), var(--color-rule)), 0 0 calc(var(--glow) * 22px) color-mix(in oklab, var(--app, var(--color-accent)) calc(var(--glow) * 80%), transparent), 0 0 calc(var(--glow) * 48px) calc(var(--glow) * 2px) color-mix(in oklab, var(--color-accent) calc(var(--glow) * 40%), transparent); }
+@media (hover: hover) { #apps .card:has(.c-more:hover) { --glow: 0.6; } }
+#apps .card.is-lit { --glow: 1; }
+@media (prefers-reduced-motion: no-preference) { #apps .card.is-lit .c-icon { animation: lit-pop 700ms var(--ease-out); } }
+@keyframes lit-pop { 40% { transform: scale(1.1) rotate(-4deg); } }
+
+/* ---------- testers form: labels, hints and the question sit in the middle */
+#testers .field { text-align: center; }
+#testers .field > label, #testers .field > span, #testers .field small { display: block; width: 100%; text-align: center; }
+#testers .field input:not([type="checkbox"]) { text-align: center; }
+#testers .field input::placeholder { text-align: center; }
+#testers .tapps { text-align: start; }
