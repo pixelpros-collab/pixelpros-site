@@ -184,3 +184,14 @@
   .foot-row { grid-template-columns: minmax(0, 1fr); }
   .foot-links { justify-content: flex-start; }
 }
+
+/* ---------- each app card says the problem it solves, in one short quoted line */
+#apps .c-pq { margin: 2px 0 0; color: var(--color-ink); font: 600 var(--text-sm)/1.55 var(--font-body); text-wrap: balance; }
+#apps .c-pq::before { content: "«"; margin-inline-end: 2px; color: var(--color-accent); }
+#apps .c-pq::after { content: "»"; margin-inline-start: 2px; color: var(--color-accent); }
+[data-lang="en"] #apps .c-pq::before { content: "\201C"; } [data-lang="en"] #apps .c-pq::after { content: "\201D"; }
+#apps .c-pq + .c-d { -webkit-line-clamp: 1; font-size: 0.8rem; }
+@media (max-width: 40rem) {
+  #apps .c-pq { font-size: 0.8rem; line-height: 1.5; }
+  #apps .c-pq + .c-d { display: none; }
+}
