@@ -2,9 +2,6 @@
  * hero: Banner, title and date · nav: floating pill · footer: none · imagery: none · signature: soft cards around the tables
  * axes: light/geometric-sans/cool · posture: committed · contrast: pass · fold: pass · modes: light+night · ultraviolet: lavender · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H3 E3 S4 R4 V3 · weakest: a legal page, one idea per section, type kept plain on purpose */
-@import url("./tokens.css");
-@import url("./base.css");
-@import url("./fonts.css");
 
 body { line-height: 1.75; }
 h1, h2, h3 { letter-spacing: 0; line-height: 1.35; }

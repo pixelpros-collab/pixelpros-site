@@ -2,9 +2,6 @@
  * hero: Stage, copy beside the poster well · nav: floating pill · footer: night panel · imagery: the product (poster) · signature: the second line of the head in violet
  * axes: light/geometric-sans/cool · posture: committed · contrast: pass · fold: pass · modes: light+night · ultraviolet: lavender · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: nine pages share one skeleton by design, so only the poster ratio and words differ */
-@import url("./tokens.css");
-@import url("./base.css");
-@import url("./fonts.css");
 
 :root { --hero-title: clamp(2.5rem, 5vw, 4.75rem); --lift: 0 2px 4px oklch(19% 0.03 295 / 0.06), 0 24px 48px -20px oklch(40% 0.15 290 / 0.35); }
 body { line-height: 1.7; transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }

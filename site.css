@@ -2,9 +2,6 @@
  * hero: Stage, copy beside the pixel wall on a tinted well · nav: floating pill · footer: night panel · imagery: the product (app icons, posters, pixel wall) · signature: the app icon rebuilt from pixels on a lavender well
  * axes: light/geometric-sans/cool · posture: committed · contrast: pass · fold: pass · modes: light+night · ultraviolet: lavender · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: the owner asked for gentle motion, so soft scroll settles and hover lifts are on where the theme keeps motion dry; each runs from an already-visible default and stops under reduced motion */
-@import url("./tokens.css");
-@import url("./base.css");
-@import url("./fonts.css");
 
 /* ---------- Arabic and bilingual rules: Arabic is cursive (no tracking, no capitals); English takes the theme's lowercase */
 [data-lang="ar"] :is(h1, h2, h3, .display, .b-title, .c-name .c-title, .logo b) { letter-spacing: 0; line-height: 1.35; }
