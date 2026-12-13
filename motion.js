@@ -29,7 +29,45 @@
   });
 
   const isHome = !!document.getElementById('banner');
-  if (isHome) {
+  const isV3 = !!document.getElementById('tour');
+  if (isV3) {
+    /* home (Dec 2026 layout): bar, headline, buttons and the drifting icons come in once */
+    const tl = g.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('.top-in', { y: -24, opacity: 0, duration: 0.7, ...clean })
+      .from('.hero h1', { y: 36, opacity: 0, duration: 0.9, ...clean }, 0.1)
+      .from('.hero-lead', { y: 24, opacity: 0, duration: 0.8, ...clean }, 0.25)
+      .from('.hero-acts .btn', { y: 20, opacity: 0, stagger: 0.08, duration: 0.7, ...clean }, 0.4)
+      .from('.hf', { scale: 0.4, opacity: 0, stagger: 0.07, duration: 0.9, ease: 'back.out(1.6)', ...clean }, 0.3)
+      .from('.ticker', { y: 18, opacity: 0, duration: 0.7, ...clean }, 0.55);
+
+    reveal('#apps .sec-title > *', {}, 0.08);
+    reveal('#apps .chips .chip', { y: 18 }, 0.05);
+    reveal('#apps .apps-grid .card', { y: 36 }, 0.08);
+    reveal('.about-copy > *', {}, 0.1);
+    reveal('#about .steps .step', { y: 36 }, 0.12);
+    reveal('.join-band', { y: 40 });
+    reveal('.join-copy > *', {}, 0.08);
+    reveal('.join-card', { y: 30 });
+    reveal('.foot-row > *', {}, 0.1);
+    reveal('.foot-bottom > *', {}, 0.06);
+
+    /* app icons on the cards lean toward the pointer */
+    if (hover) $$('#apps .card').forEach((card) => {
+      const icon = card.querySelector('.c-icon'); if (!icon) return;
+      g.set(icon, { transformPerspective: 600 });
+      const rx = g.quickTo(icon, 'rotationX', { duration: 0.5 }), ry = g.quickTo(icon, 'rotationY', { duration: 0.5 });
+      card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 18); rx(-((e.clientY - r.top) / r.height - 0.5) * 18); });
+      card.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    });
+
+    /* tester tiles: a tap springs the tile and flashes its neon edge */
+    const tiles = document.getElementById('t-apps');
+    if (tiles) tiles.addEventListener('pointerdown', (e) => {
+      const l = e.target.closest('label'); if (!l) return;
+      l.classList.add('is-pulse'); setTimeout(() => l.classList.remove('is-pulse'), 900);
+      g.fromTo(l, { scale: 0.95 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.5)', clearProps: 'transform' });
+    });
+  } else if (isHome) {
     /* hero entrance */
     const tl = g.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.top-in', { y: -24, opacity: 0, duration: 0.7, ...clean })
