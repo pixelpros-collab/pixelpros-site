@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/buttons.css">
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/motion.js" defer></script>
@@ -297,7 +298,7 @@
     <ul class="sh-stats" id="sh-stats"></ul>
     <div class="sh-acts">
       <button class="pb pb--main" type="button" id="sh-back"><span class="ic"><svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span data-l="ar">رجوع للتطبيقات</span><span data-l="en" lang="en">Back to the apps</span></button>
-      <span class="pb pb--soon" aria-disabled="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span id="sh-soon"><span data-l="ar">قريبًا</span><span data-l="en" lang="en">Coming soon</span></span></span>
+      <div class="stores" id="sh-stores" aria-label="المتاجر"><span class="store" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00C3FF" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#00E676" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#FFC400" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#FF3D57" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="st-name"><b>Google Play</b></span><em class="st-soon"><span data-l="ar">قريبًا</span><span data-l="en" lang="en">Coming soon</span></em></span><span class="store" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#fff"/><path fill="#CF0A2C" d="M6.734 0C1.804 0 0 1.803 0 6.733v10.535C0 22.198 1.803 24 6.734 24h10.529C22.193 24 24 22.197 24 17.268V6.733C24 1.803 22.197 0 17.266 0zM8 4h.565A3.439 3.439 0 0 0 12 7.435 3.439 3.439 0 0 0 15.435 4H16c0 2.206-1.794 4-4 4S8 6.206 8 4zm6.468 8h.52l.713 2.16.696-2.158h.66l-1.092 3.14h-.532l-.714-2.063-.714 2.063h-.528l-1.095-3.14h.678l.694 2.158zm6.236 0h.629v3.138h-.629zM2.666 12h.638v1.267h1.439V12h.637v3.142h-.637v-1.276h-1.44v1.276h-.637zm5.668 0h.637v1.772c0 .9-.496 1.417-1.36 1.417-.856 0-1.347-.507-1.347-1.39v-1.797H6.9v1.775c0 .524.255.805.719.805.46 0 .714-.273.714-.784zm2.344 0h.563l1.378 3.14h-.668l-.282-.654H10.23l-.286.654h-.651zm6.893.002h2.312v.572H18.2v.643h1.16v.573H18.2v.777h1.744v.573H17.57zm-6.623.793-.48 1.124h.964z"/></svg><span class="st-name"><b>AppGallery</b></span><em class="st-soon"><span data-l="ar">قريبًا</span><span data-l="en" lang="en">Coming soon</span></em></span></div>
       <button class="pb" type="button" id="sh-test"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg></span><span data-l="ar">سجّل كمجرّب</span><span data-l="en" lang="en">Sign up to test</span></button>
       <button class="pb" type="button" id="sh-share"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><span data-l="ar">شارك رابط التطبيق</span><span data-l="en" lang="en">Share the app link</span></button>
     </div>
@@ -409,7 +410,7 @@
      longAr:"شهرك المالي يبدأ يوم ينزل الراتب. يقرأ رسائل البنك، ويعرض لك كم صرفت وكم باقي ووين يروح صرفك، مع حصّالة لأهدافك والجمعية والقرض في مكان واحد.",longEn:"Your money month starts on payday. It reads your bank SMS and shows what you spent, what is left and where it goes, with a savings jar for goals, your jam’iya and loans in one place.",
      feat:[["يقرأ رسائل 6 بنوك ومحافظ","Reads SMS from 6 banks and wallets"],["شهرك المالي يبدأ يوم ينزل الراتب","Your money month starts on payday"],["حصّالة لأهدافك، والجمعية والقرض في مكان واحد","A savings jar for goals, plus jam’iya and loans"],["أرقامك مشفّرة وما تطلع من جهازك","Figures encrypted and kept on your phone"]],
      stats:[["6","6","بنوك ومحافظ","banks & wallets"],["AR / EN","AR / EN","لغتان","two languages"],["0","0","بيانات تطلع من جهازك","data leaves your phone"]]},
-    {id:"certs",neon:"#F7AC45",poster:"posters/certs-2.jpg",ratio:"9/16",ar:"شهاداتي",en:"My Certs",enCap:"MY CERTS",cat:"field",
+    {id:"certs",neon:"#F7AC45",icon:"icons/certs-2.png",poster:"posters/certs-2.jpg",ratio:"9/16",ar:"شهاداتي",en:"My Certs",enCap:"MY CERTS",cat:"field",
      descAr:"تطبيق الشهادات والدورات وتذكير انتهائها",descEn:"Certificates and course-expiry reminders",
      lineAr:"صوّر كرت الدورة، ويرتّب شهاداتك من الأقرب انتهاءً، وينبّهك قبلها بـ 60 يوم.",lineEn:"Snap a course card and it sorts your certificates by nearest expiry.",
      headAr:["شهاداتك كلها","ولا وحدة تفوتك"],headEn:["All your certificates","none slip by"],
@@ -438,7 +439,7 @@
   /* each app's own colour, taken from its icon: tints its card and its screen in the hero phone */
   const TINT = { qowa: '#22c55e', yawmi: '#1fb5c9', mudabbir: '#14b8a6', duty: '#f97316', calc: '#f59e0b', masarifi: '#10b981', certs: '#3b82f6', sehati: '#06b6d4', qayd: '#7c3aed' };
   const HQ = ['calc', 'certs', 'duty', 'masarifi', 'qayd', 'sehati'];
-  APPS.forEach((a) => { a.tint = TINT[a.id] || '#7c3aed'; a.iconHQ = HQ.includes(a.id) ? `icons/hq-${a.id}.png` : a.icon; });
+  APPS.forEach((a) => { a.tint = TINT[a.id] || '#7c3aed'; a.iconHQ = a.id === 'certs' ? 'icons/hq-certs-2.png' : HQ.includes(a.id) ? `icons/hq-${a.id}.png` : a.icon; });
   const CATS = [["all","الكل","All"],["field","العمل والحقل","Work & Field"],["money","المال","Money"],["life","البيت والصحة","Home & Health"]];
   const CAT_NAME = { field: ["العمل والحقل","Work & Field"], money: ["المال","Money"], life: ["البيت والصحة","Home & Health"] };
   const INTRO = [
@@ -543,7 +544,7 @@
     $('#sh-feat').innerHTML = a.feat.map((f) => `<li>${ck}<span>${esc(tr(f[0], f[1]))}</span></li>`).join('');
     $('#sh-stats').innerHTML = a.stats.map((v) => `<li><b>${esc(tr(v[0], v[1]))}</b><span>${esc(tr(v[2], v[3]))}</span></li>`).join('');
     $('#sh-test').hidden = !!a.dev;
-    $('#sh-soon').innerHTML = a.dev ? bi('جاري التطوير', 'In development') : bi('قريبًا', 'Coming soon');
+    $$('#sh-stores .st-soon').forEach((el) => { el.innerHTML = a.dev ? bi('جاري التطوير', 'In development') : bi('قريبًا', 'Coming soon'); });
     sheet.scrollTop = 0; $('.sh-body').scrollTop = 0;
     const body = $('.sh-body'); body.classList.remove('is-swap');
     if (sheet.open && !reduce.matches) { void body.offsetWidth; body.classList.add('is-swap'); }

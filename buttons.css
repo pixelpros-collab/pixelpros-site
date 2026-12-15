@@ -1,0 +1,70 @@
+/* Pixel Pros buttons: always-on glow so they stand out on phones (no hover needed).
+ * Main buttons: flowing blue-violet-pink gradient with a light sweep.
+ * Other buttons and filter chips: neon gradient outline with a soft glow.
+ * All movement sits behind prefers-reduced-motion: no-preference. */
+
+:root { --pp-grad: linear-gradient(110deg, #3b6cf6 0%, #7c4dff 38%, #b93cff 66%, #ff4fa3 100%); --pp-glow: 124 77 255; }
+
+/* ---- main buttons ---- */
+:is(.btn--main, .t-submit, .pb--main, .btn--p:not([aria-disabled="true"]), .chip[aria-pressed="true"]) {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--pp-grad); background-size: 260% 100%; background-position: 0% 50%;
+  color: #fff;
+  box-shadow: 0 10px 26px -10px rgb(var(--pp-glow) / 0.75), 0 0 0 1px rgb(255 255 255 / 0.10) inset, 0 1px 0 rgb(255 255 255 / 0.28) inset;
+}
+:is(.btn--main, .t-submit, .pb--main, .btn--p:not([aria-disabled="true"])):hover,
+:is(.btn--main, .t-submit, .pb--main, .btn--p:not([aria-disabled="true"])):focus-visible {
+  background: var(--pp-grad); background-size: 260% 100%; background-position: 100% 50%; color: #fff;
+  box-shadow: 0 14px 34px -10px rgb(var(--pp-glow) / 0.95), 0 0 0 1px rgb(255 255 255 / 0.16) inset, 0 1px 0 rgb(255 255 255 / 0.3) inset;
+}
+:is(.btn--main, .t-submit, .pb--main, .btn--p:not([aria-disabled="true"]))::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.42) 48%, rgb(255 255 255 / 0.12) 54%, transparent 70%);
+  transform: translateX(-130%);
+}
+.t-submit[disabled] { box-shadow: none; }
+.t-submit[disabled]::after { display: none; }
+.chip[aria-pressed="true"] b { color: #fff; opacity: 0.85; }
+
+/* ---- outline buttons and chips ---- */
+:is(.btn--line, .btn--g, .pb:not(.pb--main, .pb--soon), .chip:not([aria-pressed="true"])) {
+  position: relative; isolation: isolate;
+  box-shadow: 0 0 18px -6px rgb(var(--pp-glow) / 0.55);
+}
+:is(.btn--line, .btn--g, .pb:not(.pb--main, .pb--soon), .chip:not([aria-pressed="true"]))::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; padding: 1.6px;
+  background: var(--pp-grad); background-size: 200% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+:is(.btn--line, .btn--g, .pb:not(.pb--main, .pb--soon), .chip:not([aria-pressed="true"])):hover,
+:is(.btn--line, .btn--g, .pb:not(.pb--main, .pb--soon), .chip:not([aria-pressed="true"])):focus-visible {
+  color: var(--color-ink); background: rgb(var(--pp-glow) / 0.10);
+  box-shadow: 0 0 26px -4px rgb(var(--pp-glow) / 0.75);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.btn--main, .t-submit, .pb--main, .btn--p:not([aria-disabled="true"]), .chip[aria-pressed="true"]) { animation: pp-flow 6s ease-in-out infinite alternate; }
+  :is(.btn--main, .t-submit, .pb--main, .btn--p:not([aria-disabled="true"]))::after { animation: pp-shine 4.2s ease-in-out infinite; }
+  :is(.btn--line, .btn--g, .pb:not(.pb--main, .pb--soon), .chip:not([aria-pressed="true"]))::before { animation: pp-flow 5s ease-in-out infinite alternate; }
+}
+@keyframes pp-flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes pp-shine { 0%, 55% { transform: translateX(-130%); } 85%, 100% { transform: translateX(130%); } }
+
+/* ---- store badges: Google Play and AppGallery, coming soon ---- */
+.stores { display: flex; flex-wrap: wrap; gap: 10px; }
+.store {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px 6px 12px;
+  border-radius: 14px; background: #0b0a12; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16) inset, 0 8px 20px -12px rgb(0 0 0 / 0.6);
+  cursor: default; user-select: none;
+}
+.store svg { width: 26px; height: 26px; flex: none; }
+.store .st-name { display: grid; line-height: 1.1; text-align: start; direction: ltr; }
+.store .st-name small { font: 500 10px/1.2 var(--font-body); opacity: 0.75; letter-spacing: 0.02em; }
+.store .st-name b { font: 600 16px/1.15 var(--font-body); }
+.store .st-soon {
+  margin-inline-start: 4px; padding: 3px 10px; border-radius: 999px; font: 600 12px/1.4 var(--font-body); font-style: normal; color: #fff;
+  background: var(--pp-grad);
+}
+.sh-acts .stores { width: 100%; }
+.cta + .stores { margin-top: var(--space-md); }
