@@ -347,3 +347,9 @@ dialog { color: var(--color-ink); }
   .appstrip ul { justify-content: flex-start; flex-wrap: nowrap; }
 }
 @media (hover: none) { .card:hover { transform: none; } }
+
+/* Gradient shift on the main call-to-action buttons: violet to pink on hover, with a soft glow. */
+.btn--main, .t-submit, .pb--main { background-image: linear-gradient(110deg, oklch(55% 0.22 265) 0%, var(--color-accent) 45%, oklch(60% 0.24 335) 100%); background-size: 220% 100%; background-position: 0% 50%; transition: background-position 500ms var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.btn--main:hover, .t-submit:hover, .pb--main:hover { background-position: 100% 50%; box-shadow: 0 10px 28px -10px oklch(58% 0.24 310 / 0.75); }
+.btn--main:focus-visible, .t-submit:focus-visible, .pb--main:focus-visible { background-position: 100% 50%; }
+.t-submit[disabled] { background-position: 0% 50%; box-shadow: none; }
