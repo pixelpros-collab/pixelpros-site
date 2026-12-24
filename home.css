@@ -229,3 +229,5 @@
 @keyframes c-nudge { 0%, 60%, 100% { translate: 0; } 75% { translate: -5px; } 88% { translate: 1px; } }
 [dir="ltr"] #apps.is-live .c-more svg { animation-name: c-nudge-ltr; }
 @keyframes c-nudge-ltr { 0%, 60%, 100% { translate: 0; } 75% { translate: 5px; } 88% { translate: -1px; } }
+/* the second headline line lists three things: keep it on one line on wide screens */
+@media (min-width: 900px) { #hero-h [data-l="ar"] .l2 { font-size: .8em; white-space: nowrap; } #hero-h [data-l="en"] .l2 { font-size: .8em; } }
