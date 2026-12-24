@@ -1,6 +1,6 @@
 /* Pixel Pros motion: GSAP + ScrollTrigger (free, MIT-style "Standard" licence, self-hosted in /vendor).
- * Rules: transform and opacity only, one easing family (power3), everything runs once, nothing loops,
- * and nothing runs under prefers-reduced-motion. If GSAP fails to load, the page simply stays visible. */
+ * Rules: transform and opacity only, one easing family (power3), entrances replay in both scroll directions
+ * (up from below, down from above), and nothing runs under prefers-reduced-motion. If GSAP fails to load, the page simply stays visible. */
 (() => {
   const g = window.gsap;
   if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -11,14 +11,47 @@
   const hover = matchMedia('(hover: hover)').matches;
   const clean = { clearProps: 'transform,opacity' };
 
-  /* scroll reveal, once per element */
-  const reveal = (sel, vars = {}, stagger = 0) => {
-    const els = $$(sel); if (!els.length) return;
-    if (stagger && ST) {
-      els.forEach((el) => g.set(el, { opacity: 0, y: vars.y ?? 28 }));
-      ST.batch(els, { start: 'top 96%', once: true, onEnter: (b) => g.to(b, { opacity: 1, y: 0, scale: 1, stagger, duration: 0.8, ...clean }) });
-    } else els.forEach((el) => g.from(el, { opacity: 0, y: 28, ...vars, ...clean, scrollTrigger: ST ? { trigger: el, start: 'top 96%', once: true } : undefined }));
+  /* scroll reveal, both ways: scrolling down, things rise in from below; scrolling up, they drop in from above.
+   * Nothing is ever hidden ahead of time: each entrance is played as the element comes into view,
+   * on the individual translate / scale / rotate properties so it never fights hover or press transforms. */
+  const EASE = 'cubic-bezier(.16, 1, .3, 1)', BACK = 'cubic-bezier(.34, 1.56, .64, 1)';
+  const small = matchMedia('(max-width: 720px)').matches;
+  const play = (el, from, o) => el.animate([from, {}], { duration: 850, easing: EASE, fill: 'backwards', ...o });
+  const enter = (el, dir, delay) => {
+    const { y = 28, card } = el._rv;
+    if (!card) { el._rvA = play(el, { opacity: 0, translate: `0 ${y * dir}px`, scale: '.985' }, { delay }); return; }
+    /* app cards: each column slides in from its own side, then the icon springs and the lines follow */
+    const r = el.getBoundingClientRect(), off = (r.left + r.width / 2) / innerWidth - 0.5;
+    const side = Math.abs(off) < 0.08 ? 0 : Math.sign(off), x = side * (small ? 34 : 80);
+    el._rvA = play(el, { opacity: 0, translate: `${x}px ${(side ? 30 : 60) * dir}px`, scale: '.92', rotate: `${side * dir * 4}deg` }, { delay, duration: 950 });
+    const icon = el.querySelector('.c-icon');
+    if (icon) play(icon, { opacity: 0, scale: '.2', rotate: `${-60 * dir}deg` }, { delay: delay + 180, duration: 800, easing: BACK });
+    const lines = [...el.querySelectorAll('.c-body > *')];
+    (dir < 0 ? lines.reverse() : lines).forEach((l, i) => play(l, { opacity: 0, translate: `0 ${14 * dir}px` }, { delay: delay + 200 + i * 70, duration: 600 }));
   };
+  const io = new IntersectionObserver((entries) => {
+    const groups = new Map();
+    entries.forEach((en) => {
+      const el = en.target;
+      if (!en.isIntersecting || (el._rvA && el._rvA.playState === 'running') || el.contains(document.activeElement)) return;
+      const b = en.boundingClientRect, dir = el._seen && b.top + b.height / 2 < innerHeight / 2 ? -1 : 1;
+      el._seen = true;
+      const k = el._rv.sel + dir;
+      if (!groups.has(k)) groups.set(k, { dir, els: [] });
+      groups.get(k).els.push(el);
+    });
+    groups.forEach(({ dir, els }) => (dir < 0 ? els.reverse() : els).forEach((el, i) => enter(el, dir, Math.min(i, 5) * el._rv.stagger * 1000)));
+  }, { rootMargin: '50px 0px' });
+  const reveal = (sel, vars = {}, stagger = 0) => $$(sel).forEach((el) => { el._rv = { ...vars, sel, stagger }; io.observe(el); });
+
+  /* scroll progress: a thin line along the top that grows on the way down and shrinks on the way up */
+  const bar = document.createElement('div');
+  bar.className = 'pp-progress'; bar.setAttribute('aria-hidden', 'true');
+  (document.getElementById('app') || document.body).appendChild(bar);
+  let queued = false;
+  const progress = () => { queued = false; const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`; };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(progress); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
 
   /* count-up for the figures: final text is already in the page, so a failure leaves the right number */
   const countUp = (sel) => $$(sel).forEach((el) => {
@@ -42,7 +75,7 @@
 
     reveal('#apps .sec-title > *', {}, 0.08);
     reveal('#apps .chips .chip', { y: 18 }, 0.05);
-    reveal('#apps .apps-grid .card', { y: 36 }, 0.08);
+    reveal('#apps .apps-grid .card', { card: true }, 0.1);
     reveal('.about-copy > *', {}, 0.1);
     reveal('#about .steps .step', { y: 36 }, 0.12);
     reveal('#testers .sec-head > *', {}, 0.08);

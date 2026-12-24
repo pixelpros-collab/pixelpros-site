@@ -29,24 +29,41 @@ html.pp-intro::before { content: ""; position: fixed; inset: 0; z-index: 2147482
 .ppi-pct { font: 500 12px/1 "Outfit", system-ui, sans-serif; color: rgba(255,255,255,.5); font-variant-numeric: tabular-nums; letter-spacing: .12em; }
 .ppi-skip { font: 500 11px/1 "Readex Pro", system-ui, sans-serif; color: rgba(255,255,255,.35); }
 
-/* ---------- header logo: the pixels pop in on the first page of a visit, the spark twinkles, hover makes a wave (intro.js) */
+/* ---------- logo: always moving. A wave runs through the pixels, then they drift apart, turn and snap back; the whole mark floats.
+ * On the first page of a visit the pixels pop in first (intro.js adds .pp-logo-pop). */
 .logo svg { overflow: visible; }
 .logo svg rect { transform-box: fill-box; transform-origin: center; }
+.logo svg rect:nth-child(1) { --d: 90ms; --dx: -4.2px; --dy: -5.1px; }
+.logo svg rect:nth-child(2) { --d: 212ms; --dx: -1.3px; --dy: -5.1px; }
+.logo svg rect:nth-child(3) { --d: 335ms; --dx: 1.5px; --dy: -5.1px; }
+.logo svg rect:nth-child(4) { --d: 212ms; --dx: -4.2px; --dy: -3.1px; }
+.logo svg rect:nth-child(5) { --d: 580ms; --dx: 4.4px; --dy: -3.1px; }
+.logo svg rect:nth-child(6) { --d: 335ms; --dx: -4.2px; --dy: -1.0px; }
+.logo svg rect:nth-child(7) { --d: 702ms; --dx: 4.4px; --dy: -1.0px; }
+.logo svg rect:nth-child(8) { --d: 457ms; --dx: -4.2px; --dy: 1.0px; }
+.logo svg rect:nth-child(9) { --d: 580ms; --dx: -1.3px; --dy: 1.0px; }
+.logo svg rect:nth-child(10) { --d: 702ms; --dx: 1.5px; --dy: 1.0px; }
+.logo svg rect:nth-child(11) { --d: 580ms; --dx: -4.2px; --dy: 3.1px; }
+.logo svg rect:nth-child(12) { --d: 702ms; --dx: -4.2px; --dy: 5.1px; }
+.logo svg rect:nth-child(13) { --d: 540ms; --dx: 7.6px; --dy: -6.0px; }
+.logo svg rect:nth-child(14) { --d: 711ms; --dx: 8.8px; --dy: -4.0px; }
 @media (prefers-reduced-motion: no-preference) {
-  .pp-logo-pop .top .logo svg rect { animation: lg-pop 650ms cubic-bezier(.2, 1.5, .35, 1) both; }
-  .top .logo svg rect:nth-child(13) { animation: lg-twinkle 4s 1.6s ease-in-out infinite; }
-  .top .logo svg rect:nth-child(14) { animation: lg-twinkle 4s 2.1s ease-in-out infinite; }
-  .pp-logo-pop .top .logo svg rect:nth-child(13) { animation: lg-pop 650ms cubic-bezier(.2, 1.5, .35, 1) both, lg-twinkle 4s 1.6s ease-in-out infinite; }
-  .pp-logo-pop .top .logo svg rect:nth-child(14) { animation: lg-pop 650ms cubic-bezier(.2, 1.5, .35, 1) both, lg-twinkle 4s 2.1s ease-in-out infinite; }
+  .logo svg { animation: lg-float 3.4s ease-in-out infinite; }
+  .logo svg rect { animation: lg-loop 5s var(--d) ease-in-out infinite; }
+  .pp-logo-pop .top .logo svg rect { animation: lg-pop 650ms calc(var(--d) * .5) cubic-bezier(.2, 1.5, .35, 1) both, lg-loop 5s calc(900ms + var(--d)) ease-in-out infinite; }
   .pp-logo-pop .top .logo b { animation: lg-word 700ms 350ms cubic-bezier(.16, 1, .3, 1) both; }
 }
-.top .logo svg rect:nth-child(1) { animation-delay: 0ms; } .top .logo svg rect:nth-child(2) { animation-delay: 40ms; }
-.top .logo svg rect:nth-child(3) { animation-delay: 80ms; } .top .logo svg rect:nth-child(4) { animation-delay: 40ms; }
-.top .logo svg rect:nth-child(5) { animation-delay: 120ms; } .top .logo svg rect:nth-child(6) { animation-delay: 80ms; }
-.top .logo svg rect:nth-child(7) { animation-delay: 160ms; } .top .logo svg rect:nth-child(8) { animation-delay: 120ms; }
-.top .logo svg rect:nth-child(9) { animation-delay: 160ms; } .top .logo svg rect:nth-child(10) { animation-delay: 200ms; }
-.top .logo svg rect:nth-child(11) { animation-delay: 160ms; } .top .logo svg rect:nth-child(12) { animation-delay: 200ms; }
-.pp-logo-pop .top .logo svg rect:nth-child(13) { animation-delay: 300ms, 1.6s; } .pp-logo-pop .top .logo svg rect:nth-child(14) { animation-delay: 360ms, 2.1s; }
+@keyframes lg-float { 0%, 100% { translate: 0 1px; } 50% { translate: 0 -1.5px; } }
+@keyframes lg-loop {
+  0%, 22%, 44% { transform: none; }
+  7% { transform: translateY(-5px) scale(1.15); }
+  14% { transform: translateY(1.5px) scale(.94); }
+  29% { transform: translateY(-3px) scale(1.08); }
+  36% { transform: translateY(1px); }
+  58% { transform: translate(var(--dx), var(--dy)) rotate(120deg) scale(.72); }
+  68% { transform: translate(var(--dx), var(--dy)) rotate(240deg) scale(.72); }
+  80% { transform: rotate(360deg) scale(1.12); }
+  88%, 100% { transform: rotate(360deg); }
+}
 @keyframes lg-pop { from { opacity: 0; transform: scale(0) rotate(-90deg); } }
-@keyframes lg-twinkle { 0%, 80%, 100% { transform: none; } 88% { transform: scale(1.5) rotate(45deg); filter: brightness(1.5); } }
 @keyframes lg-word { from { opacity: 0; transform: translateX(-10px); filter: blur(6px); } }

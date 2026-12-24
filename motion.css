@@ -1,5 +1,5 @@
 /* Pixel Pros motion layer (Dec 2026). One calm vocabulary for every page:
- * short fades with a small lift, one easing curve (--ease-out), nothing that loops or flashes.
+ * short fades with a small lift, one easing curve (--ease-out), nothing that flashes.
  * Everything here sits behind prefers-reduced-motion: no-preference, so people who ask for less motion get none.
  * Loaded after site.css / app.css / legal.css. Pairs with motion.js. */
 
@@ -66,3 +66,8 @@ html.vt-soft::view-transition-new(root) { animation: 300ms var(--ease-out) both 
 @media (prefers-reduced-motion: no-preference) {
   details[open] > :not(summary) { animation: b-in 360ms var(--ease-out) both; }
 }
+
+/* ---------- scroll progress line (motion.js) */
+.pp-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: var(--z-toast, 500); pointer-events: none; transform: scaleX(0); transform-origin: right;
+  background: linear-gradient(270deg, #0D9488, #2563EB, #7c3aed, #E8590C); }
+[dir="ltr"] > .pp-progress { transform-origin: left; }

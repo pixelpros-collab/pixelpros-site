@@ -22,6 +22,46 @@
     label();
   }
 
+  /* ---------- strip: rides the scroll. Down speeds it up, up runs it backwards, then it settles */
+  const strips = mq ? [...mq.querySelectorAll('.mq-track')] : [];
+  if (strips.length && !reduce && strips[0].getAnimations) {
+    let rate = 1, last = scrollY, on = false;
+    const step = () => {
+      const v = scrollY - last; last = scrollY;
+      const want = v ? Math.max(-9, Math.min(9, (v > 0 ? 1 : -1) + v * 0.18)) : 1;
+      rate += (want - rate) * 0.12;
+      const rest = !v && Math.abs(rate - 1) < 0.02;
+      if (rest) rate = 1;
+      strips.forEach((s) => {
+        const a = s.getAnimations().find((x) => x.animationName);
+        if (!a) return;
+        const d = a.effect.getComputedTiming().duration;
+        /* running backwards would stop at zero, so keep plenty of loops behind it */
+        if (a.currentTime !== null && a.currentTime < d * 50) a.currentTime += d * 1000;
+        a.playbackRate = rate;
+      });
+      if (rest) on = false; else requestAnimationFrame(step);
+    };
+    addEventListener('scroll', () => { if (!on) { on = true; requestAnimationFrame(step); } }, { passive: true });
+  }
+
+  /* ---------- app cards: they only move while the section is on screen; on touch, the row in the middle lights up */
+  const apps = document.getElementById('apps');
+  if (apps && !reduce && 'IntersectionObserver' in window) {
+    const cards = [...apps.querySelectorAll('.card')];
+    cards.forEach((c, i) => {
+      c.style.setProperty('--n', i);
+      const s = document.createElement('span');
+      s.className = 'c-sheen'; s.setAttribute('aria-hidden', 'true');
+      c.append(s);
+    });
+    new IntersectionObserver(([e]) => apps.classList.toggle('is-live', e.isIntersecting)).observe(apps);
+    if (matchMedia('(hover: none)').matches) {
+      const mid = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-mid', e.isIntersecting)), { rootMargin: '-48% 0px -48%' });
+      cards.forEach((c) => mid.observe(c));
+    }
+  }
+
   /* ---------- tour: the scroll position picks the app; its bar fills as you go */
   const tour = document.getElementById('tour');
   if (!tour) return;

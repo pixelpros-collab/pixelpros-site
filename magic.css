@@ -25,9 +25,9 @@
 /* ---------- magic card: a soft spotlight and a lit rim that follow the pointer */
 .mu-card { --mx: -400px; --my: -400px; --mu-o: 0; }
 .mu-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: var(--mu-o); transition: opacity 300ms var(--ease-out);
-  background: radial-gradient(220px circle at var(--mx) var(--my), color-mix(in oklab, var(--app, var(--color-accent)) 14%, transparent), transparent 70%); }
+  background: radial-gradient(220px circle at var(--mx) var(--my), color-mix(in oklab, var(--tint, var(--color-accent)) 14%, transparent), transparent 70%); }
 .mu-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 1; opacity: var(--mu-o); transition: opacity 300ms var(--ease-out);
-  background: radial-gradient(180px circle at var(--mx) var(--my), var(--app, var(--color-accent)), color-mix(in oklab, var(--color-accent) 40%, transparent) 45%, transparent 75%);
+  background: radial-gradient(180px circle at var(--mx) var(--my), var(--tint, var(--color-accent)), color-mix(in oklab, var(--color-accent) 40%, transparent) 45%, transparent 75%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .mu-card > * { position: relative; z-index: 2; }
 .mu-card.is-near { --mu-o: 1; }
