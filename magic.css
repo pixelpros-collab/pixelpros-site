@@ -1,0 +1,60 @@
+/* Pixel Pros x Magic UI (Dec 2026). Vanilla ports of a few Magic UI effects (MIT, magicui.design):
+ * animated shiny text, magic card spotlight, border beam, dot pattern and number ticker.
+ * Every moving part sits behind prefers-reduced-motion: no-preference. Pairs with magic.js. */
+
+/* ---------- animated shiny text: the hero badge */
+.mu-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto var(--space-lg); padding: 6px 14px 6px 8px; border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-surface) 75%, transparent); border: 1px solid var(--color-rule); box-shadow: var(--shadow-card);
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); text-decoration: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.mu-badge:hover { transform: translateY(-1px); border-color: var(--color-rule-2); }
+.mu-badge .mu-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--color-success); flex: none; margin-inline-start: 6px; }
+.mu-badge .mu-arrow { width: 14px; height: 14px; flex: none; transition: transform var(--dur-short) var(--ease-out); }
+[dir="rtl"] .mu-badge .mu-arrow { transform: scaleX(-1); }
+.mu-badge:hover .mu-arrow { transform: translateX(2px); }
+[dir="rtl"] .mu-badge:hover .mu-arrow { transform: scaleX(-1) translateX(2px); }
+.mu-shiny { --shiny-width: 90px; color: color-mix(in oklab, var(--color-ink-2) 80%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .mu-badge .mu-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: mu-ping 1.8s var(--ease-out) infinite; }
+  .mu-shiny { background: linear-gradient(90deg, transparent, var(--color-ink) 50%, transparent) 0 0 / var(--shiny-width) 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; animation: mu-shine 8s infinite; }
+}
+@keyframes mu-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes mu-shine { 0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; } 30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; } }
+
+/* ---------- magic card: a soft spotlight and a lit rim that follow the pointer */
+.mu-card { --mx: -400px; --my: -400px; --mu-o: 0; }
+.mu-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: var(--mu-o); transition: opacity 300ms var(--ease-out);
+  background: radial-gradient(220px circle at var(--mx) var(--my), color-mix(in oklab, var(--app, var(--color-accent)) 14%, transparent), transparent 70%); }
+.mu-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 1; opacity: var(--mu-o); transition: opacity 300ms var(--ease-out);
+  background: radial-gradient(180px circle at var(--mx) var(--my), var(--app, var(--color-accent)), color-mix(in oklab, var(--color-accent) 40%, transparent) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.mu-card > * { position: relative; z-index: 2; }
+.mu-card.is-near { --mu-o: 1; }
+.step.mu-card { position: relative; isolation: isolate; }
+
+/* ---------- border beam: a light that travels round the testers form */
+.mu-beam-host { position: relative; isolation: isolate; padding: var(--space-xl); border-radius: 28px; background: color-mix(in oklab, var(--color-surface) 70%, transparent); border: 1px solid var(--color-rule); box-shadow: var(--shadow-card); }
+.mu-beam { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; z-index: -1; padding: 2px; overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.mu-beam::before { content: ""; position: absolute; inset: -150%; background: conic-gradient(from var(--mu-a, 0deg), transparent 0 250deg, oklch(80% 0.16 60) 300deg, oklch(62% 0.22 330) 330deg, var(--color-accent) 352deg, transparent 360deg); }
+@property --mu-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@media (prefers-reduced-motion: no-preference) { .mu-beam::before { animation: mu-spin 7s linear infinite; } }
+@keyframes mu-spin { to { --mu-a: 360deg; } }
+@media (max-width: 720px) { .mu-beam-host { padding: var(--space-lg) var(--space-md); border-radius: 22px; } }
+
+/* ---------- dot pattern: faint dots behind the testers section, fading at the edges */
+#testers { position: relative; isolation: isolate; }
+#testers::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(color-mix(in oklab, var(--color-accent) 28%, transparent) 1.1px, transparent 1.3px); background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%); }
+
+/* ---------- number ticker: three counters under "about us" */
+.mu-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-lg); padding: 0; list-style: none; }
+.mu-stats li { display: grid; gap: 2px; padding: var(--space-md) var(--space-sm); border-radius: 18px; background: var(--color-surface); border: 1px solid var(--color-rule); text-align: center; }
+.mu-stats b { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--color-accent), oklch(62% 0.2 330)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mu-stats span { font-size: var(--text-xs); color: var(--color-muted); }
+.mu-stats b span { font: inherit; color: inherit; }
+[data-lang="en"] .mu-badge .mu-arrow { transform: none; }
+[data-lang="en"] .mu-badge:hover .mu-arrow { transform: translateX(2px); }

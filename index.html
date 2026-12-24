@@ -44,10 +44,12 @@
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/buttons.css">
+<link rel="stylesheet" href="/magic.css">
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/motion.js" defer></script>
 <script src="/home.js" defer></script>
+<script src="/magic.js" defer></script>
 </head>
 <body>
 <div id="app" dir="rtl" lang="ar" data-lang="ar">
@@ -86,6 +88,7 @@
     <div class="hero-fl" aria-hidden="true"><img class="hf hf1" src="icons/qowa.svg" alt="" width="96" height="96"><img class="hf hf2" src="icons/hq-masarifi.png" alt="" width="96" height="96"><img class="hf hf3" src="icons/hq-duty.png" alt="" width="96" height="96"><img class="hf hf4" src="icons/yawmi-3.png" alt="" width="96" height="96"><img class="hf hf5" src="icons/hq-certs-2.png" alt="" width="96" height="96"><img class="hf hf6" src="icons/hq-calc.png" alt="" width="96" height="96"></div>
     <div class="container hero-in">
       <div class="hero-copy">
+        <a class="mu-badge" href="#testers"><span class="mu-dot" aria-hidden="true"></span><span class="mu-shiny"><span data-l="ar">التسجيل كمجرّب مفتوح الحين</span><span data-l="en" lang="en">Tester sign-up is open now</span></span><svg class="mu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <h1 id="hero-h"><span data-l="ar">تطبيقات عربية مفيدة<span class="l2">لتفاصيل يومك</span></span><span data-l="en" lang="en">Useful Arabic apps<span class="l2">for your everyday</span></span></h1>
         <p class="hero-lead"><span data-l="ar">جرّب تطبيقاتنا قبل الكل، وساعدنا نحسّنها بملاحظاتك. كل تطبيق بدأ من موقف نعيشه كل يوم.</span><span data-l="en" lang="en">Try our apps before everyone else, and help us make them better. Each one started from a moment we all live every day.</span></p>
         <div class="hero-acts">
@@ -109,7 +112,8 @@
       </div>
       <div class="lab">
         <div>
-          <form class="tform" id="tester-form" novalidate>
+          <form class="tform mu-beam-host" id="tester-form" novalidate>
+            <span class="mu-beam" aria-hidden="true"></span>
             <div class="tgrid">
               <div class="field">
                 <label for="t-name"><span data-l="ar">الاسم</span><span data-l="en" lang="en">Name</span></label>
@@ -247,6 +251,7 @@
       <div class="about-copy">
         <h2 id="about-h"><span data-l="ar">من نحن</span><span data-l="en" lang="en">About us</span></h2>
         <p><span data-l="ar">Pixel Pros استوديو سعودي يصمم ويطوّر تطبيقات أندرويد عربية. نبدأ من جملة نسمعها كثير، ونحوّلها لتطبيق بسيط يشتغل بالعربي من أول شاشة.</span><span data-l="en" lang="en">Pixel Pros is a Saudi studio that designs and builds Arabic Android apps. We start from a sentence we hear a lot, and turn it into a simple app that works in Arabic from the first screen.</span></p>
+        <ul class="mu-stats"><li><b data-count="9">9</b><span><span data-l="ar">تطبيقات</span><span data-l="en" lang="en">apps</span></span></li><li><b data-count="3">3</b><span><span data-l="ar">مجالات</span><span data-l="en" lang="en">areas of life</span></span></li><li><b dir="ltr"><span data-count="100">100</span>%</b><span><span data-l="ar">واجهة عربية من اليمين</span><span data-l="en" lang="en">Arabic, right to left</span></span></li></ul>
       </div>
       <ol class="steps">
         <li class="step"><h3><span data-l="ar">نسمع المشكلة</span><span data-l="en" lang="en">Hear the problem</span></h3><p><span data-l="ar">نبدأ من جملة مثل «الراتب خلص وما أدري وين راح»، ونحدد وش لازم يسوي التطبيق قبل ما نكتب أول سطر.</span><span data-l="en" lang="en">We start from a sentence like “payday is gone and I don’t know where it went”, and settle what the app must do before the first line of code.</span></p></li>
