@@ -1,0 +1,35 @@
+/* Pixel Pros scroll scene: a tall dark section whose stage stays put while scrolling plays the story. Pairs with scene.js. */
+.scene { --sc-ink: #f6f2ff; --sc-mute: #bdb3d6; --sc-b: 8svh; position: relative; height: 680vh; height: 680svh; margin-block: var(--space-2xl) 0; border-radius: 36px; overflow: clip; background: #0b0817; color: var(--sc-ink); }
+.sc-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.sc-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sc-cap { position: absolute; opacity: 0; pointer-events: none; text-align: center; }
+.sc-cap h2, .sc-cap p { max-width: none; }
+.sc-cap h2 { color: inherit; font-size: clamp(2rem, 4.6vw, 4.4rem); line-height: 1.3; letter-spacing: normal; }
+[data-lang="en"] .sc-cap h2 { line-height: 1.12; letter-spacing: var(--tracking-display); }
+.sc-cap p { margin: 0.7em 0 0; color: var(--sc-mute); font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.7; text-wrap: balance; }
+.sc-0 { inset-inline: 0; top: calc(50% + var(--top-h) * 0.45); translate: 0 -50%; max-width: min(92vw, 980px); margin-inline: auto; padding-inline: var(--space-lg); opacity: 1; }
+.sc-1, .sc-2 { top: 50%; translate: 0 -50%; width: min(40vw, 620px); text-align: start; }
+.sc-1 { right: 7vw; }
+.sc-2 { left: 7vw; }
+.sc-3 { inset-inline: 0; bottom: var(--sc-b); width: min(86vw, 1000px); margin-inline: auto; }
+.sc-4 { inset-inline: 0; top: calc(50% + var(--top-h) * 0.45); translate: 0 -50%; }
+.sc-4 h2 { font-size: clamp(1.7rem, 4vw, 3.8rem); }
+.sc-5 { inset-inline: 0; bottom: var(--sc-b); padding-inline: var(--space-lg); }
+.sc-hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 1.4em; font-size: var(--text-md); }
+.sc-hint svg { width: 18px; height: 18px; animation: sc-nod 1.8s ease-in-out infinite; }
+@keyframes sc-nod { 50% { transform: translateY(5px); } }
+.sc-cta { display: inline-flex; align-items: center; min-height: 54px; margin-top: 22px; padding-inline: 34px; border-radius: var(--radius-pill); background: #fff; color: #2a1065; font: 700 1.06rem/1.4 var(--font-body); text-decoration: none; transition: scale var(--dur-short) var(--ease-out); }
+.sc-cta:hover { scale: 1.04; }
+.sc-skip { position: absolute; top: calc(var(--top-h) + 16px); right: 20px; min-height: 44px; padding: 0 18px; border: 1px solid #ffffff38; border-radius: var(--radius-pill); background: #0b0817b3; color: var(--sc-ink); font: 400 var(--text-sm)/1.4 var(--font-body); cursor: pointer; transition: opacity var(--dur-short); }
+.scene :focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px; }
+@media (max-width: 60rem) { .scene { --sc-b: calc(72px + 3svh); } }
+@media (max-aspect-ratio: 1/1) {
+  .sc-cap h2 { font-size: clamp(1.75rem, 8vw, 3.4rem); }
+  .sc-1, .sc-2, .sc-3 { inset-inline: 0; top: auto; bottom: var(--sc-b); translate: none; width: auto; padding-inline: var(--space-lg); text-align: center; }
+  .sc-0, .sc-4 { top: calc(50% + var(--top-h) * 0.3); }
+  .sc-4 h2 { font-size: clamp(1.4rem, 7vw, 3rem); }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) { .scene { --sc-b: 70px; } .sc-cap h2 { font-size: 1.5rem; } .sc-cap p { margin-top: 0.4em; font-size: 1rem; line-height: 1.55; } }
+/* a phone on its side has no room between the two bars: skip the scene there */
+@media (max-height: 480px) { .scene { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scene { height: 420vh; height: 420svh; } }
