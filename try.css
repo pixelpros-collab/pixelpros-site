@@ -1,0 +1,38 @@
+/* /try: the scroll scene as an ad landing page. It plays by itself, then hands over to the sign-up form. */
+:root { --top-h: 60px; color-scheme: dark; }
+html, body { background: #0b0817; }
+body { margin: 0; color: #f6f2ff; font-family: var(--font-body); }
+.scene { margin: 0; border-radius: 0; }
+.ad-top { position: absolute; top: 0; inset-inline: 0; height: var(--top-h); display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.ad-top a { pointer-events: auto; display: flex; align-items: center; gap: 10px; min-height: 44px; color: #f6f2ff; font: 600 1.15rem/1 var(--font-display); text-decoration: none; direction: ltr; }
+.ad-top svg { width: 24px; height: 30px; }
+.sc-skip { top: 8px; }
+.ad-play { position: absolute; top: 8px; left: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #ffffff38; border-radius: var(--radius-pill); background: #0b0817b3; color: #f6f2ff; font: 400 var(--text-sm)/1.4 var(--font-body); cursor: pointer; }
+.ad-play[hidden] { display: none; }
+.sc-skip { right: 16px; }
+.join { max-width: 620px; margin-inline: auto; padding: var(--space-3xl) var(--space-lg) var(--space-2xl); }
+.join h2 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.3; letter-spacing: normal; }
+.join > p { margin: 10px 0 var(--space-xl); color: #bdb3d6; font-size: 1.1rem; line-height: 1.7; }
+.fl, legend { display: block; margin-bottom: 8px; padding: 0; font-weight: 700; }
+.join input:not([type="checkbox"], .hp) { width: 100%; min-height: 54px; margin-bottom: 20px; padding: 0 18px; border: 1px solid #5b4f7d; border-radius: 16px; background: #171128; color: #fff; font: 400 1.05rem/1.4 var(--font-body); }
+.join input#j-mail { margin-bottom: 8px; text-align: left; }
+.join input::placeholder { color: #9a8fb8; }
+.join input[aria-invalid="true"] { border-color: #ff9a9a; }
+.join small { display: block; margin-bottom: 24px; color: #bdb3d6; font-size: 0.92rem; }
+fieldset { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; padding: 0; border: 0; }
+fieldset label { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px; border: 1px solid #3a3056; border-radius: 18px; background: #171128; font-size: 0.95rem; line-height: 1.35; text-align: center; cursor: pointer; }
+fieldset img { border-radius: 11px; }
+fieldset input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+fieldset label:has(:checked) { border-color: #a78bfa; background: #35235f; box-shadow: inset 0 0 0 1px #a78bfa; }
+fieldset label:has(:focus-visible) { outline: 3px solid #a78bfa; outline-offset: 2px; }
+.join :focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+.hp { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; clip-path: inset(50%); }
+.join .sc-cta { justify-content: center; width: 100%; margin: 0; border: 0; cursor: pointer; }
+.join .sc-cta:disabled { opacity: 0.6; }
+.msg { min-height: 1.7em; margin: 14px 0; font-weight: 700; line-height: 1.7; }
+.msg.ok { color: #8ff0b8; } .msg.err { color: #ffb1b1; }
+.fine { margin: 0; color: #bdb3d6; font-size: 0.92rem; line-height: 1.7; }
+.fine a, .ad-foot a { color: #d6c8ff; }
+.ad-foot { padding: 0 var(--space-lg) var(--space-2xl); text-align: center; }
+.ad-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 480px) { fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); } fieldset label { flex-direction: row; justify-content: flex-start; padding: 10px 12px; text-align: start; } }
