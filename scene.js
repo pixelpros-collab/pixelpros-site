@@ -1,4 +1,4 @@
-/* Pixel Pros scroll scene: nine app icons, their light strands, and the P logo they turn into. Canvas 2D, no libraries. Pairs with scene.css. */
+/* Pixel Pros scroll scene: eight app icons, their light strands, and the P logo they turn into. Canvas 2D, no libraries. Pairs with scene.css. */
 (() => {
 const track = document.getElementById('scene'), app = document.getElementById('app');
 if (!track) return;
@@ -9,7 +9,6 @@ const APPS = [
   ["متابعة الدوام", "Duty Tracker", "/icons/hq-duty.png", "#f97316", 0, "fcb96767fcb967f3fcb766fff8b060ffed9d4cffec913bfff49037f3f78f3667fbb464f3fbb363fffbb66efff8c088fff6d3b2fff0a667fff38833fff58630f3f4a758fff6ae67fff4af6fffed9d58ffe7904afff5bf97fff6a469fff37d2bffe88d40ffeea86dffeaa66ffffef2e8fffef2e7fff09b61fffac9a9fff17326ffeb7f2ffff3cfb5ffefceb8fff4ddcefff4dccefff1ccb6fff6cbb2ffef6a20fff17a2afff6b082fff19a65ffec6e23ffec6a20fff19360fff5a57cffed611bfff07023f3f06e23fff6ae86fff8c2a5fff8c0a4fff5a883ffec5c18ffeb5714f3f0672067ed631cf3ed601affec5d18ffeb5916ffeb5514ffea5111f3e8511167"],
   ["حاسبة الزيت والغاز", "Oil & Gas Calculator", "/icons/hq-calc.png", "#f59e0b", 0, "edb44567e6b04bf4eeb64effedb143ffeaa832ffe49e1fffd9941af4de971867e5ad44f4f1ba55ffefba5affecb248ffe8a734ffe49d20ffe19817ffd48f15f4edb03fffeeb44cffbf913fff956e28ff956f2dffb57b16ffdd9415ffd68f12ffecaa32ffebac3aff946c24ffa97924ffad8b50ff8b5d0effd38c11ffce890effe8a122ffe6a126ff936617ffbe8219ffb87b11ff885a0bffc8850dffc5830bffe49c1cffe19819ffb27712ff99660eff94620cff9f6a0affbe7e0affba7b08ffd9941af4dc9416ffd38d13ffca8610ffc1800cffba7b09ffb57807ffac7206f4de941667ce8a14f4cc8810ffc3810dffba7b09ffb07407ffa76e06f4ad710267"],
   ["شهاداتي", "Shahadati", "/icons/hq-certs-2.png", "#3b82f6", 0, "3ca6c9653ea5c9f23fa2c5ff3b9abeff3390b4ff2a84aaff20789ef2196c92653ba2c6f241a2c6ff45a0c3ff6f91abff8f8b94ff46879bff207298ff166488f2379bbfff92a0a2ff97c695ff79d4a5ff69c687ff51b175ff1e7f86ff145b7eff3090b4ffc88176ffe9d7b3ffcbdbe4ffb7ccd0ffa0c4c1ff6399a3ff115172ff2986acff716b7fffd0b490ffb3c6d0ffcedce5ffcbe9e3ff659ba2ff0c4664ff217aa0ff237296ff286080ff1b6081ff185777ff6ac5a7ff61b89bff093c58ff176c92f218688eff176286ff155a7cff115070ff23586eff204f63ff07344df20f5f85650e597df20e5274ff0c4a6aff0a4260ff093b56ff07334cf2072f4665"],
-  ["صحتي", "Sehati", "/icons/hq-sehati.png", "#06b6d4", 0, "00000000f1f8f827bee1d9af9fd5c6f49fd3def4bee0e7aff1f8f82700000000f1f8f8278accb9eb7cc8b1ffd9eee9ffd9eef2ff81c7d7ff8dc9d9ebf1f8f827c3e2dcb07dc8b2fff4fafafff1f9f8ff83cab5ffc0e4daff7ec5d6ffbfdfe6b0eef5f5f4f1f9f8fff1f9f9ff77c4c1ff06966aff83cbb5ffd6ecf1ff86c7d7f4f0f6f6f4f4fafaff84c8d8ff0991b2ff77c4c1fff1f9f8ffd5ecf0ff86c7d7f4edf3f4b0d5f4f8ffc1e3eaff84c8d8fff1f9f9fff4fafaffb8e7efffc7e3e9b0f1f8f82797e6f1eb8de7f4ffd8f5f8ffd8f5f8ff8de7f4ff96e6f1ebf1f8f82700000000f1f8f827c4edf3af91e4f1f491e4f1f4c4edf3aff1f8f82700000000"],
   ["قوة", "Quwwa", "/icons/qowa.svg", "#22c55e", 1, "19284964182747f1172646ff162443ff18303fff1a383bff193739f116353864182747f1172646ff162443ff152341ff1a383bff193739ff183537ff173334f1172646ff1c3045ff42824bff14223eff183539ff438c46ff1d3f37ff173333ff162443ff4da747ff57c644ff2b5740ff2c5c3eff58c943ff4dab42ff122531ff152341ff35972fff42b82fff205034ff1f4f32ff41b82eff34952cff0e1930ff14213eff15293aff236c2bff111d37ff101c35ff226a27ff10232eff0d172dff131f3cf1121e39ff183535ff183733ff173531ff16322fff0d172dff0b162bf1111e3a64101c37f1101c35ff0f1a32ff0e1930ff0d172dff0b162bf10a142864"],
   ["مدبّر", "Mudabbir", "/icons/mudabbir.png", "#10b981", 0, "56c6bb5e5ac3b8ef5bbeb4ff5ab9afff5ab3abff59aea6ff58a9a2ef54a29a5e46bbaeef46b6aaff46b0a5ff6bc0b7ff6bbbb2ff97b37cff6fa07cff43938cef31ada1ff31a79bff7bcbc1ffdcfbf5ffdcfbf5ffa4c6a3ff428672ff2f827cff1c9e91ff6cc1b7ffe9fdf9fffffffffff7fafaffd0efeaff6cafa7ff1a7069ff119286ff58aba3ffdcebeaffbedad8ff67a9a4ffddebeaff58948fff11645eff118b80ff58a6a0fffdfefeff81b8b4ffdaeae9ffffffffff58908cff115e59ff108379ef398f88ffa8c8c5ffa8c6c4ffa9c4c3ffa9c3c1ff3a7873ff125954ef107c745e0e756cef106f67ff106962ff11635dff115e58ff125954ef1256515e"],
   ["يومي", "Yawmi", "/icons/yawmi-3.png", "#5b8cff", 1, "0a1b3466091e38f20a223eff0b2441ff0b2441ff0a223eff091e38f20a1b3466091d36f20b223fff0b2947ff0c314fff0c314fff0c374dff0b233fff091d36f20a1f3aff0b2744ff0d3c56ff0e4f66ff0f5d6dff10a283ff0b3048ff0a1f3aff0a203bff0d304eff2da4c3ff167383ff15a89eff0f5c69ff0b2b48ff0a203bff0a1f39ff0b2744ff155b79ff2ab2caff126b7cff0d3e58ff0b2744ff0a1f39ff091c36ff0a213dff0b2946ff266e93ff666e45ff0f2c45ff0a213dff091c36ff081931f2091d36ff0a203bff113a5aff313939ff0a203bff091d36ff081931f207162d6608182ff2091b33ff091c35ff091c35ff091b33ff08182ff207162d66"]
@@ -25,13 +24,13 @@ const MAP=[[0,0],[.03,.02],[.15,.97],[.215,1.03],[.335,1.97],[.4,2.03],[.52,2.97
 const story=s=>{for(let i=1;i<MAP.length;i++)if(s<=MAP[i][0]){const[a,b]=MAP[i-1],[c,d]=MAP[i];return mix(b,d,(s-a)/(c-a))}return 5};
 
 /* where each icon sits in every scene: x, y (share of the screen) and size (share of the short side) */
-const FOCUS=[,[0,1],[2,3,4],[5,6,7,8]];
-const WIDE={0:[[.13,.24],[.27,.84],[.87,.22],[.75,.85],[.07,.62],[.93,.58],[.35,.15],[.62,.13],[.51,.89]],
- 1:{0:[.27,.4,.42],1:[.42,.74,.24]},2:{2:[.69,.37,.4],3:[.87,.7,.23],4:[.6,.78,.25]},3:{5:[.17,.3,.27],6:[.39,.38,.27],7:[.61,.3,.27],8:[.83,.38,.27]}};
-const TALL={0:[[.2,.17],[.2,.72],[.46,.11],[.8,.7],[.17,.89],[.84,.21],[.42,.28],[.5,.8],[.82,.88]],
- 1:{0:[.36,.26,.5],1:[.7,.475,.3]},2:{2:[.63,.25,.48],3:[.24,.4,.28],4:[.64,.505,.29]},3:{5:[.29,.19,.3],6:[.71,.25,.3],7:[.29,.42,.29],8:[.71,.465,.28]}};
+const FOCUS=[,[0,1],[2,3,4],[5,6,7]];
+const WIDE={0:[[.13,.24],[.27,.84],[.87,.22],[.75,.85],[.07,.62],[.93,.58],[.38,.14],[.55,.89]],
+ 1:{0:[.27,.4,.42],1:[.42,.74,.24]},2:{2:[.69,.37,.4],3:[.87,.7,.23],4:[.6,.78,.25]},3:{5:[.2,.3,.29],6:[.5,.38,.29],7:[.8,.3,.29]}};
+const TALL={0:[[.2,.17],[.2,.72],[.46,.11],[.8,.7],[.2,.89],[.82,.2],[.5,.8],[.8,.88]],
+ 1:{0:[.36,.26,.5],1:[.7,.475,.3]},2:{2:[.63,.25,.48],3:[.24,.4,.28],4:[.64,.49,.29]},3:{5:[.3,.2,.34],6:[.7,.3,.34],7:[.32,.46,.32]}};
 let W=1,H=1,U=1,tall=false,D=1,top=0,lb=0,lh=0,q0=2,slow=0;
-const ring=(i,t)=>{const a=-Math.PI/2+i/9*Math.PI*2+(t-4)*.7,r=tall?Math.min(W*.37,H*.25):Math.min(H*.36,W*.3);return{x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,z:U*(tall?.17:.15),a:1,f:0}};
+const ring=(i,t)=>{const a=-Math.PI/2+i/8*Math.PI*2+(t-4)*.7,r=tall?Math.min(W*.37,H*.25):Math.min(H*.36,W*.3);return{x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,z:U*(tall?.17:.15),a:1,f:0}};
 function pose(i,k,t){
  if(k>=4)return ring(i,t);
  const L=tall?TALL:WIDE,p=L[0][i];
@@ -41,10 +40,10 @@ function pose(i,k,t){
 }
 /* where the light strands of an icon run to */
 function anchor(i,k,t){
- if(k>=4){const n=ring((i+1)%9,t);return{x:n.x,y:n.y,s:.05}}
+ if(k>=4){const n=ring((i+1)%8,t);return{x:n.x,y:n.y,s:.05}}
  const p=pose(i,k,t);
  if(!k){const dx=p.x-W/2,dy=p.y-H/2,d=Math.hypot(dx,dy)||1;return{x:p.x+dx/d*W*.5,y:p.y+dy/d*H*.6,s:.3}}
- if(tall){const T={1:{0:[-.3,.12,.35],1:[1.3,.46,.22]},2:{2:[1.2,.02,.5],3:[-.3,.4,.3],4:[1.3,.5,.22]},3:{5:[-.3,.08,.35],6:[1.3,.1,.35],7:[-.3,.42,.3],8:[1.3,.47,.25]}}[k][i];return T?{x:T[0]*W,y:T[1]*H,s:T[2]}:{x:p.x,y:p.y-H*.3,s:.2}}
+ if(tall){const T={1:{0:[-.3,.12,.35],1:[1.3,.46,.22]},2:{2:[1.2,.02,.5],3:[-.3,.4,.3],4:[1.3,.5,.22]},3:{5:[-.3,.08,.35],6:[1.3,.18,.35],7:[-.3,.46,.3]}}[k][i];return T?{x:T[0]*W,y:T[1]*H,s:T[2]}:{x:p.x,y:p.y-H*.3,s:.2}}
  if(k===1)return{x:-W*.15,y:H*(i?1.05:.75),s:.75};
  if(k===2)return{x:W*1.15,y:H*(i===2?.1:.8),s:.7};
  return{x:p.x+(i%2?1:-1)*W*.1,y:-H*.2,s:.35};
@@ -53,10 +52,10 @@ APPS.forEach((A,i)=>{A.im=new Image();A.im.onload=()=>{A.ok=true;dirty=true};A.l
  A.st=Array.from({length:26},()=>({o:rnd()*2-1,p:rnd()*6.28,v:.5+rnd()*.8,b:.25+rnd()*rnd()*.75,w:.6+rnd()*1.3}));
  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),r=x.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,A.tint+'8c');r.addColorStop(.5,A.tint+'30');r.addColorStop(1,A.tint+'00');x.fillStyle=r;x.fillRect(0,0,128,128);A.glow=c});
 
-/* 9 icons x 64 pixels = 576 = the 14 blocks of the P logo */
+/* 8 icons x 64 pixels = 512 = the 14 blocks of the P logo */
 const STOPS=[[0,20,184,166],[.45,59,130,246],[.75,124,58,237],[1,249,115,22]];
 const grad=k=>{for(let i=1;i<4;i++)if(k<=STOPS[i][0]){const a=STOPS[i-1],b=STOPS[i],m=(k-a[0])/(b[0]-a[0]);return[1,2,3].map(j=>mix(a[j],b[j],m))}return STOPS[3].slice(1)};
-const cells=[];LOGO.forEach(([x,y,s],n)=>{const c=n<12?7:6,r=6;for(let a=0;a<c;a++)for(let b=0;b<r;b++)cells.push({x:x+s*(a+.5)/c,y:y+s*(b+.5)/r,w:s/c,h:s/r})});
+const cells=[];LOGO.forEach(([x,y,s],n)=>{const c=n<12?8:4,r=n<12?5:4;for(let a=0;a<c;a++)for(let b=0;b<r;b++)cells.push({x:x+s*(a+.5)/c,y:y+s*(b+.5)/r,w:s/c,h:s/r})});
 for(let i=cells.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]]}
 const tiles=[];APPS.forEach((A,i)=>A.px.forEach((c,n)=>{const d=cells[tiles.length];tiles.push({i,u:(n%8+.5)/8-.5,v:((n>>3)+.5)/8-.5,c,d,e:grad(cl((d.x/36+d.y/44)/2)),q:rnd(),k:rnd()*2-1})}));
 
@@ -72,7 +71,7 @@ function draw(t,now){
  const k=Math.min(4,Math.floor(t)),f=t-k,out=t>4?t-4:0,T=still.matches?0:now/1000;
  const P=APPS.map((A,i)=>{
   if(out){const p=ring(i,t),z=1-.22*ss(0,.3,out);p.x=mix(W/2,p.x,z);p.y=mix(H/2,p.y,z);return p}
-  const e=io(cl(f*1.24-.24*((i*5)%9)/8)),a=pose(i,k,t),b=pose(i,k+1,t),bob=T?U*.008:0;
+  const e=io(cl(f*1.24-.24*((i*5)%8)/7)),a=pose(i,k,t),b=pose(i,k+1,t),bob=T?U*.008:0;
   return{x:mix(a.x,b.x,e)+Math.sin(T*.7+i*2)*bob,y:mix(a.y,b.y,e)+Math.cos(T*.9+i)*bob,z:mix(a.z,b.z,e),a:mix(a.a,b.a,e),f:mix(a.f,b.f,e),e}});
 
  /* strands */
@@ -100,7 +99,7 @@ function draw(t,now){
  /* pixels -> P */
  if(out>.03){g.globalCompositeOperation='source-over';
   const sc=lh/43.2,lx=W/2-18*sc,ly=lb-lh,solid=ss(.9,.99,out),ap=ss(.03,.12,out);
-  if(out>.5){const z=lh*1.5;g.globalCompositeOperation='lighter';g.globalAlpha=ss(.5,1,out)*.8;g.drawImage(APPS[8].glow,W/2-z,ly+lh/2-z,z*2,z*2);g.globalCompositeOperation='source-over'}
+  if(out>.5){const z=lh*1.5;g.globalCompositeOperation='lighter';g.globalAlpha=ss(.5,1,out)*.8;g.drawImage(APPS[7].glow,W/2-z,ly+lh/2-z,z*2,z*2);g.globalCompositeOperation='source-over'}
   if(solid<1)for(const q of tiles){const p=P[q.i],e=io(cl((out-.12-q.q*.24)/.5)),m=Math.sin(e*Math.PI),z=p.z/8,gap=1-.16*ss(.05,.14,out);
    const x0=p.x+q.u*p.z*(1+.25*ss(.05,.2,out)),y0=p.y+q.v*p.z*(1+.25*ss(.05,.2,out)),x1=lx+q.d.x*sc,y1=ly+q.d.y*sc,vx=x1-x0,vy=y1-y0,sw=m*(.35+q.k*.25);
    const x=x0+vx*e-vy*sw,y=y0+vy*e+vx*sw,w=mix(z*gap,q.d.w*sc+.6,e)*(1+m*.35*q.q),h=mix(z*gap,q.d.h*sc+.6,e)*(1+m*.35*q.q),c=q.c,d=q.e;
