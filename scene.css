@@ -1,5 +1,5 @@
 /* Pixel Pros scroll scene, used by the /try landing page: a tall dark section whose stage stays put while scrolling plays the story. Pairs with scene.js. */
-.scene { --sc-ink: #f6f2ff; --sc-mute: #bdb3d6; --sc-b: 8svh; position: relative; height: 680vh; height: 680svh; margin-block: var(--space-2xl) 0; border-radius: 36px; overflow: clip; background: #0b0817; color: var(--sc-ink); }
+.scene { --sc-ink: #f6f2ff; --sc-mute: #bdb3d6; --sc-b: 8svh; --end: min(62svh, 900px); /* the last scene lives above this line, the form starts below it */ position: relative; height: 680vh; height: 680svh; margin-block: var(--space-2xl) 0; border-radius: 36px; overflow: clip; background: #0b0817; color: var(--sc-ink); }
 .sc-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .sc-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .sc-cap { position: absolute; opacity: 0; pointer-events: none; text-align: center; }
@@ -14,7 +14,7 @@
 .sc-3 { inset-inline: 0; bottom: var(--sc-b); width: min(86vw, 1000px); margin-inline: auto; }
 .sc-4 { inset-inline: 0; top: calc(50% + var(--top-h) * 0.45); translate: 0 -50%; }
 .sc-4 h2 { font-size: clamp(1.7rem, 4vw, 3.8rem); }
-.sc-5 { inset-inline: 0; bottom: var(--sc-b); padding-inline: var(--space-lg); }
+.sc-5 { inset-inline: 0; bottom: calc(100svh - var(--end) + 20px); padding-inline: var(--space-lg); }
 .sc-hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 1.4em; font-size: var(--text-md); }
 .sc-hint svg { width: 18px; height: 18px; animation: sc-nod 1.8s ease-in-out infinite; }
 @keyframes sc-nod { 50% { transform: translateY(5px); } }
@@ -30,5 +30,5 @@
 }
 @media (max-aspect-ratio: 1/1) and (max-height: 720px) { .sc-cap :is(h1, h2) { font-size: 1.5rem; } .sc-cap p { margin-top: 0.4em; font-size: 1rem; line-height: 1.55; } }
 /* a phone on its side: smaller words */
-@media (max-height: 480px) { .sc-cap :is(h1, h2) { font-size: 1.5rem; } .sc-cap p { margin-top: 0.2em; font-size: 0.95rem; line-height: 1.5; } .sc-cta { margin-top: 8px; min-height: 44px; } .scene { --sc-b: 4svh; } }
+@media (max-height: 480px) { .sc-cap :is(h1, h2) { font-size: 1.5rem; } .sc-cap p { margin-top: 0.2em; font-size: 0.95rem; line-height: 1.5; } .sc-cta { margin-top: 8px; min-height: 44px; } .scene { --sc-b: 4svh; } .sc-5 p { display: none; } }
 @media (prefers-reduced-motion: reduce) { .scene { height: 420vh; height: 420svh; } }

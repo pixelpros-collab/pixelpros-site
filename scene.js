@@ -21,7 +21,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,io=x=>x<.
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* scroll (0..1) -> story time: flat where people read, steep between */
-const MAP=[[0,0],[.03,.02],[.15,.97],[.215,1.03],[.335,1.97],[.4,2.03],[.52,2.97],[.585,3.03],[.7,3.98],[.74,4.02],[.94,5],[1,5]];
+const MAP=[[0,0],[.03,.02],[.15,.97],[.215,1.03],[.335,1.97],[.4,2.03],[.52,2.97],[.585,3.03],[.7,3.98],[.74,4.02],[.92,5],[1,5]];
 const story=s=>{for(let i=1;i<MAP.length;i++)if(s<=MAP[i][0]){const[a,b]=MAP[i-1],[c,d]=MAP[i];return mix(b,d,(s-a)/(c-a))}return 5};
 
 /* where each icon sits in every scene: x, y (share of the screen) and size (share of the short side) */
@@ -30,7 +30,7 @@ const WIDE={0:[[.13,.24],[.27,.84],[.87,.22],[.75,.85],[.07,.62],[.93,.58],[.35,
  1:{0:[.27,.4,.42],1:[.42,.74,.24]},2:{2:[.69,.37,.4],3:[.87,.7,.23],4:[.6,.78,.25]},3:{5:[.17,.3,.27],6:[.39,.38,.27],7:[.61,.3,.27],8:[.83,.38,.27]}};
 const TALL={0:[[.2,.17],[.2,.72],[.46,.11],[.8,.7],[.17,.89],[.84,.21],[.42,.28],[.5,.8],[.82,.88]],
  1:{0:[.36,.26,.5],1:[.7,.475,.3]},2:{2:[.63,.25,.48],3:[.24,.4,.28],4:[.64,.505,.29]},3:{5:[.29,.19,.3],6:[.71,.25,.3],7:[.29,.42,.29],8:[.71,.465,.28]}};
-let W=1,H=1,U=1,tall=false,D=1,top=0,q0=2,slow=0;
+let W=1,H=1,U=1,tall=false,D=1,top=0,lb=0,lh=0,q0=2,slow=0;
 const ring=(i,t)=>{const a=-Math.PI/2+i/9*Math.PI*2+(t-4)*.7,r=tall?Math.min(W*.37,H*.25):Math.min(H*.36,W*.3);return{x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,z:U*(tall?.17:.15),a:1,f:0}};
 function pose(i,k,t){
  if(k>=4)return ring(i,t);
@@ -62,7 +62,9 @@ const tiles=[];APPS.forEach((A,i)=>A.px.forEach((c,n)=>{const d=cells[tiles.leng
 
 function size(){D=Math.min(devicePixelRatio||1,q0);W=cv.clientWidth;const full=cv.clientHeight;if(W*full*D*D>3.6e6)D=Math.sqrt(3.6e6/(W*full));cv.width=W*D;cv.height=full*D;tall=W<=full;
  /* the site header floats over the stage: the picture uses the space under it */
- top=(parseFloat(getComputedStyle(track).getPropertyValue('--top-h'))||0)*(tall?.6:.9);H=full-top;U=tall?Math.min(W,H*.5):Math.min(W,H);dirty=true}
+ top=(parseFloat(getComputedStyle(track).getPropertyValue('--top-h'))||0)*(tall?.6:.9);H=full-top;U=tall?Math.min(W,H*.5):Math.min(W,H);
+ /* the P stands right above the last words */
+ lb=caps[5].offsetTop-top-(tall?22:16);lh=Math.min(lb-24,Math.max(90,caps[5].offsetHeight*1.5),W*.62);dirty=true}
 const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
 
 function draw(t,now){
@@ -97,7 +99,7 @@ function draw(t,now){
 
  /* pixels -> P */
  if(out>.03){g.globalCompositeOperation='source-over';
-  const lh=H*(tall?.34:.42),sc=lh/43.2,lx=W/2-18*sc,ly=H*(tall?.36:.31)-22*sc,solid=ss(.9,.99,out),ap=ss(.03,.12,out);
+  const sc=lh/43.2,lx=W/2-18*sc,ly=lb-lh,solid=ss(.9,.99,out),ap=ss(.03,.12,out);
   if(out>.5){const z=lh*1.5;g.globalCompositeOperation='lighter';g.globalAlpha=ss(.5,1,out)*.8;g.drawImage(APPS[8].glow,W/2-z,ly+lh/2-z,z*2,z*2);g.globalCompositeOperation='source-over'}
   if(solid<1)for(const q of tiles){const p=P[q.i],e=io(cl((out-.12-q.q*.24)/.5)),m=Math.sin(e*Math.PI),z=p.z/8,gap=1-.16*ss(.05,.14,out);
    const x0=p.x+q.u*p.z*(1+.25*ss(.05,.2,out)),y0=p.y+q.v*p.z*(1+.25*ss(.05,.2,out)),x1=lx+q.d.x*sc,y1=ly+q.d.y*sc,vx=x1-x0,vy=y1-y0,sw=m*(.35+q.k*.25);

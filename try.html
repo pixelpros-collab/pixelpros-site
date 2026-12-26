@@ -46,11 +46,6 @@
     <h2 id="join-h">سجّل كمجرّب</h2>
     <p>اختر التطبيقات اللي تهمك، ونرسل لك النسخة التجريبية على Gmail أول ما تجهز.</p>
     <form id="join-form" novalidate>
-      <label class="fl" for="j-name">الاسم</label>
-      <input id="j-name" name="name" type="text" autocomplete="name" maxlength="80" required>
-      <label class="fl" for="j-mail">إيميل Gmail</label>
-      <input id="j-mail" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" maxlength="120" placeholder="name@gmail.com" aria-describedby="j-mail-n" required>
-      <small id="j-mail-n">لازم Gmail، لأن اختبار متجر Play يشتغل به بس.</small>
       <fieldset><legend>أي التطبيقات تبي تجرب؟</legend>
         <label><input type="checkbox" name="apps" value="qowa"><img src="/icons/qowa.svg" alt="" width="44" height="44" loading="lazy"><span>قوة</span></label>
         <label><input type="checkbox" name="apps" value="yawmi"><img src="/icons/yawmi-3.png" alt="" width="44" height="44" loading="lazy"><span>يومي</span></label>
@@ -61,6 +56,11 @@
         <label><input type="checkbox" name="apps" value="mudabbir"><img src="/icons/mudabbir.png" alt="" width="44" height="44" loading="lazy"><span>مدبّر</span></label>
         <label><input type="checkbox" name="apps" value="qayd"><img src="/icons/hq-qayd.png" alt="" width="44" height="44" loading="lazy"><span>قيد</span></label>
       </fieldset>
+      <label class="fl" for="j-name">الاسم</label>
+      <input id="j-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+      <label class="fl" for="j-mail">إيميل Gmail</label>
+      <input id="j-mail" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" maxlength="120" placeholder="name@gmail.com" aria-describedby="j-mail-n" required>
+      <small id="j-mail-n">لازم Gmail، لأن اختبار متجر Play يشتغل به بس.</small>
       <input class="hp" id="j-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="sc-cta" type="submit">سجّلني كمجرّب</button>
       <p class="msg" id="j-msg" role="status"></p>

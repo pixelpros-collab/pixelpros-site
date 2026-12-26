@@ -10,9 +10,10 @@ body { margin: 0; color: #f6f2ff; font-family: var(--font-body); }
 .ad-play { position: absolute; top: 8px; left: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #ffffff38; border-radius: var(--radius-pill); background: #0b0817b3; color: #f6f2ff; font: 400 var(--text-sm)/1.4 var(--font-body); cursor: pointer; }
 .ad-play[hidden] { display: none; }
 .sc-skip { right: 16px; }
-.join { max-width: 620px; margin-inline: auto; padding: var(--space-3xl) var(--space-lg) var(--space-2xl); }
-.join h2 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.3; letter-spacing: normal; }
-.join > p { margin: 10px 0 var(--space-xl); color: #bdb3d6; font-size: 1.1rem; line-height: 1.7; }
+/* the form slides up under the logo, so the logo and the app list share the screen */
+.join { position: relative; z-index: 1; max-width: 620px; margin: calc(min(62svh, 900px) - 100svh) auto 0; padding: var(--space-md) var(--space-lg) var(--space-2xl); scroll-margin-top: calc(min(50svh, 760px) - var(--space-3xl)); }
+.join h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.3; letter-spacing: normal; }
+.join > p { margin: 4px 0 var(--space-md); color: #bdb3d6; font-size: 1.02rem; line-height: 1.6; }
 .fl, legend { display: block; margin-bottom: 8px; padding: 0; font-weight: 700; }
 .join input:not([type="checkbox"], .hp) { width: 100%; min-height: 54px; margin-bottom: 20px; padding: 0 18px; border: 1px solid #5b4f7d; border-radius: 16px; background: #171128; color: #fff; font: 400 1.05rem/1.4 var(--font-body); }
 .join input#j-mail { margin-bottom: 8px; text-align: left; }
@@ -35,4 +36,4 @@ fieldset label:has(:focus-visible) { outline: 3px solid #a78bfa; outline-offset:
 .fine a, .ad-foot a { color: #d6c8ff; }
 .ad-foot { padding: 0 var(--space-lg) var(--space-2xl); text-align: center; }
 .ad-foot a { display: inline-flex; align-items: center; min-height: 44px; }
-@media (max-width: 480px) { fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); } fieldset label { flex-direction: row; justify-content: flex-start; padding: 10px 12px; text-align: start; } }
+@media (max-width: 480px) { fieldset { gap: 8px; } fieldset label { gap: 6px; padding: 10px 3px; border-radius: 15px; font-size: 0.8rem; } fieldset img { width: 40px; height: 40px; } }
