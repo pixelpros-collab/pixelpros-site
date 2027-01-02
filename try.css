@@ -37,3 +37,8 @@ fieldset label:has(:focus-visible) { outline: 3px solid #a78bfa; outline-offset:
 .ad-foot { padding: 0 var(--space-lg) var(--space-2xl); text-align: center; }
 .ad-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 480px) { fieldset { gap: 8px; } fieldset label { gap: 6px; padding: 10px 3px; border-radius: 15px; font-size: 0.8rem; } fieldset img { width: 40px; height: 40px; } }
+/* two-step sign-up (Jan 2027) */
+.join [hidden] { display: none; }
+.join .safe { margin: 14px 0 0; color: #8ff0b8; font-weight: 600; line-height: 1.7; text-align: center; }
+.join .got { margin: 0 0 20px; color: #8ff0b8; font-weight: 700; font-size: 1.1rem; line-height: 1.8; outline: none; }
+fieldset .all { grid-column: 1 / -1; padding: 14px; font-weight: 700; }

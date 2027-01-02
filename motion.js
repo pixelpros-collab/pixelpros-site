@@ -79,9 +79,11 @@
     reveal('.about-copy > *', {}, 0.1);
     reveal('#about .steps .step', { y: 36 }, 0.12);
     reveal('#testers .sec-head > *', {}, 0.08);
-    reveal('#testers .tgrid .field', {}, 0.1);
-    reveal('#testers .tapps label', { y: 24 }, 0.05);
-    reveal('#testers .tfoot > *', {}, 0.08);
+    reveal('#testers .tbadges li', { y: 18 }, 0.06);
+    reveal('#testers .t-one > *', {}, 0.08);
+    reveal('#testers .next3 li', {}, 0.1);
+    reveal('.dream-in > *', {}, 0.1);
+    reveal('.faq details', { y: 20 }, 0.05);
     reveal('.foot-row > *', {}, 0.1);
     reveal('.foot-bottom > *', {}, 0.06);
 

@@ -1,0 +1,113 @@
+/* Pixel Pros trust layer (Jan 2027): the Saudi studio mark, trust badges, the two-step tester form, the Tuwaiq band and the questions.
+ * Loaded after the page's own styles and built on tokens.css. The mark is our own palm over a plateau, not an official emblem. */
+:root { --sa: oklch(46% 0.12 155); --sa-soft: oklch(94% 0.04 155); }
+[data-theme="dark"] { --sa: oklch(80% 0.14 155); --sa-soft: oklch(27% 0.05 158); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --sa: oklch(80% 0.14 155); --sa-soft: oklch(27% 0.05 158); } }
+
+/* ---------- Saudi studio mark */
+.sa { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); background: var(--sa-soft); color: var(--sa); font: 600 var(--text-sm)/1.4 var(--font-body); white-space: nowrap; }
+[dir="rtl"] .sa { padding: 6px 10px 6px 14px; }
+.sa svg { width: 20px; height: 20px; flex: none; }
+.hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+.hero-tags .mu-badge { margin: 0; }
+.hero-tags .sa { box-shadow: var(--shadow-card), inset 0 0 0 1px color-mix(in oklab, var(--sa) 28%, transparent); }
+.logo .lg { display: grid; gap: 4px; }
+.logo .lg i { direction: rtl; justify-self: start; color: var(--sa); font: 600 0.72rem/1 var(--font-body); }
+
+/* ---------- the line under the main button */
+.hero-acts .hero-promise { flex: 1 0 100%; order: 2; margin: var(--space-2xs) auto 0; max-width: 62ch; color: var(--color-ink-2); font-size: var(--text-md); font-weight: 500; line-height: 1.7; text-wrap: balance; }
+
+/* ---------- trust badges over the form */
+.tbadges { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.tbadges li { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 16px; border-radius: var(--radius-pill); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-rule); font: 600 var(--text-md)/1.3 var(--font-body); }
+.tbadges svg { width: 20px; height: 20px; flex: none; color: var(--color-success); }
+
+/* ---------- form, step one: the email and nothing else */
+#testers .lab { width: min(100%, 880px); }
+#testers .tform { gap: var(--space-lg); }
+#testers .lead-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); width: min(100%, 640px); margin-inline: auto; }
+#testers .lead-row input, #testers .lead-row .t-submit { height: 56px; min-height: 56px; }
+#testers .tform .privacy-line { margin: 0; text-wrap: balance; color: var(--color-ink); font: 600 var(--text-md)/1.6 var(--font-body); text-align: center; }
+.privacy-line svg { display: inline-block; width: 18px; height: 18px; margin-inline-end: 6px; vertical-align: -3px; color: var(--color-success); }
+#testers .tform .fine { max-width: 56ch; margin: 0 auto; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.7; text-align: center; }
+#testers .tform .fine a { color: var(--color-accent); }
+#testers .t-one { display: grid; gap: var(--space-md); }
+#testers [hidden] { display: none !important; }
+
+/* ---------- form, step two: optional app choice once the email is in */
+#testers .t-two { display: grid; gap: var(--space-lg); text-align: center; }
+.t-done { display: grid; justify-items: center; gap: var(--space-xs); outline: none; }
+.t-done svg { width: 52px; height: 52px; color: var(--color-success); }
+.t-done h3 { max-width: none; font-size: var(--text-xl); }
+.t-done p { max-width: 50ch; color: var(--color-ink-2); line-height: 1.7; }
+.t-done bdi { font-weight: 700; color: var(--color-ink); }
+#testers .tapps .all { grid-column: 1 / -1; justify-self: center; min-height: 60px; flex-direction: row; text-align: start; padding-inline: var(--space-md); }
+#testers .tapps .all .box { position: static; }
+
+/* ---------- what happens next */
+.next3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); width: min(100%, 880px); margin: 0; padding: 0; list-style: none; }
+.next3 li { display: flex; align-items: center; gap: var(--space-sm); font: 600 var(--text-md)/1.5 var(--font-body); }
+.next3 b { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 14px; background: var(--color-accent-soft); color: var(--color-accent); font: 700 1.1rem/1 var(--font-display); }
+[data-theme="dark"] .next3 b { color: var(--color-accent-ink); }
+
+/* ---------- app cards: the bank-SMS line, and the app still in development kept small at the end */
+#apps .c-safe { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; color: var(--color-ink-2); font: 600 0.8rem/1.55 var(--font-body); }
+#apps .c-safe svg { width: 15px; height: 15px; flex: none; margin-top: 3px; color: var(--color-success); }
+#apps .card--dev { grid-column: 1 / -1; justify-self: center; width: min(100%, 460px); min-height: 0; padding: var(--space-xs) var(--space-md); border-radius: 18px; opacity: 0.86; }
+#apps .card--dev .c-icon { width: 44px; height: 44px; border-radius: 13px; }
+#apps .card--dev .c-title { font-size: var(--text-md); }
+#apps .card--dev :is(.c-pq, .c-more) { display: none; }
+#apps .card--dev .c-pq + .c-d { display: block; }
+
+/* ---------- Tuwaiq band */
+.dream { position: relative; isolation: isolate; overflow: hidden; margin: var(--section-gap-s) var(--space-md) 0; border-radius: 36px; color: #fbf7ff;
+  background: linear-gradient(180deg, #120b2b 0%, #2b1862 38%, #7b3f8f 72%, #f09a63 100%); }
+.dream-in { position: relative; z-index: 2; display: grid; justify-items: start; align-content: start; gap: var(--space-md); min-height: clamp(460px, 48vw, 700px); padding-block: clamp(48px, 6vw, 88px); }
+.dream-in > * { max-width: min(100%, 620px); }
+.dream h2 { font-size: clamp(2.3rem, 5vw, 4.4rem); line-height: 1.25; }
+.dream h2 .l2 { display: block; color: #ffd0a1; }
+.dream p { max-width: 36ch; color: #e6dcfa; font-size: var(--text-lead); line-height: 1.7; }
+.dream .sa { background: #0c3b25; color: #a9f0c6; }
+.dream-m { position: absolute; z-index: 1; inset-inline: 0; bottom: 0; width: 100%; height: auto; object-fit: cover; object-position: left bottom; pointer-events: none; }
+[dir="ltr"] .dream-m { transform: scaleX(-1); }
+.dream-s { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.8;
+  background-image: radial-gradient(#fff 1px, transparent 1.4px), radial-gradient(#fff 1px, transparent 1.4px); background-size: 130px 110px, 190px 170px; background-position: 20px 30px, 90px 100px;
+  -webkit-mask-image: linear-gradient(#000, transparent 46%); mask-image: linear-gradient(#000, transparent 46%); }
+
+/* ---------- questions before signing up */
+.faq .container { display: grid; justify-items: center; gap: var(--space-lg); }
+.faq h2 { font-size: var(--text-section); text-align: center; }
+.faq-list { width: min(100%, 800px); }
+.faq details { margin-bottom: var(--space-xs); padding-inline: var(--space-lg); border-radius: 20px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.faq details[open] { box-shadow: inset 0 0 0 1.5px var(--color-accent); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 60px; font: 600 var(--text-md)/1.5 var(--font-body); list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; color: var(--color-accent); font: 500 1.5rem/1 var(--font-display); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { max-width: 66ch; padding-bottom: var(--space-md); color: var(--color-ink-2); line-height: 1.75; }
+.faq a { color: var(--color-accent); }
+.faq-help { text-align: center; color: var(--color-ink-2); line-height: 1.8; }
+.faq-help a { font-weight: 600; white-space: nowrap; }
+
+@media (min-width: 75.01rem) { #apps .card--dev { grid-column: auto; align-self: center; width: 100%; } }
+/* phones: the promise sits right under the main button, above "browse" */
+@media (max-width: 40rem) { .hero-acts .btn--line { order: 3; } #testers .tapps label:not(.all) .nm { flex: none; } }
+@media (max-width: 60rem) { .dream { border-radius: 28px; margin-inline: var(--space-xs); } }
+@media (max-width: 45rem) {
+  #testers .lead-row { grid-template-columns: minmax(0, 1fr); }
+  #testers .lead-row .t-submit { justify-content: center; width: 100%; }
+  .next3 { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); width: min(100%, 420px); }
+  .tbadges li { min-height: 38px; padding-inline: 12px; font-size: var(--text-sm); }
+  .dream-in { min-height: 600px; justify-items: center; text-align: center; padding-block: 44px; }
+  .dream-m { height: 52%; object-position: 12% bottom; }
+  #apps .c-safe { text-align: start; font-size: 0.75rem; }
+  #apps .card--dev { grid-template-columns: minmax(0, 1fr) auto; text-align: start; padding-inline: var(--space-md); }
+  #apps .card--dev .c-icon { grid-column: 2; }
+  #apps .card--dev .c-body { grid-column: 1; grid-row: 1; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dream-m { animation: dream-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @keyframes dream-rise { from { translate: 0 60px; } to { translate: 0 0; } }
+  }
+}
